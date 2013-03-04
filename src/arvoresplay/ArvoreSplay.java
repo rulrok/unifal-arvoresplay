@@ -10,7 +10,7 @@
 package arvoresplay;
 
 public class ArvoreSplay {
-    private Node raiz;
+    private Node root;
     
     public ArvoreSplay(){
         
@@ -23,11 +23,37 @@ public class ArvoreSplay {
         
     }
     
-    public void consultar(String value){
-        
-    }
+  
+ 
     
     public void exibir(){
         
+    }
+/*
+    private Object getRaiz() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }*/
+
+ public Node consultar(String value){
+		Node raiz = root;
+		Node aux = root;
+        if (raiz==null) return null; // se a arvore for vazia retorna null
+        else{
+            //Enquanto o valor nao for igual ao da raiz OU a raiz nao tiver nenhum filho.
+         while((raiz.getInfo().compareTo(value) != 0) && (raiz.getDireita()!=null || raiz.getEsquerda()!=null) ){ 
+				aux = raiz;
+                if (raiz.getInfo().compareTo(value) > 0 ){				
+                       raiz = raiz.getEsquerda();
+                } 
+                else {
+                        raiz = raiz.getDireita();
+                }
+				if (raiz == null){
+					return aux;
+				} 
+            }
+        }
+       
+        return raiz; 
     }
 }

@@ -20,9 +20,9 @@ public class ArvoreSplay {
     }
 
     public void remover(String value) {
-        
+
         Node result;
-        if (( result = consulta(value, root)) != null) {
+        if ((result = consulta(value, root)) != null) {
 
             splay(consulta(value));
 
@@ -40,7 +40,7 @@ public class ArvoreSplay {
                         root.setParent(null);
                     }
                 } else {
-                    
+
                     Node esq = aux.getEsquerda();
                     esq.setParent(null);
                     aux.setEsquerda(null);
@@ -51,17 +51,18 @@ public class ArvoreSplay {
                     root = result;
                     result.setDireita(null);
                 }
-        }
-    
-    }
+            }
 
-    public void inserir(String value) {
+        }
+
     }
 
     public String consulta(String value) {
+        return null;
     }
 
-    public void exibir() {
+    public String consulta(String value, Node origin) {
+        return null;
     }
 
     private void splay(Node no) {
@@ -70,24 +71,15 @@ public class ArvoreSplay {
             while (parent != null) {
                 if (no.getInfo().compareTo(parent.getInfo()) < 0) {
                     //zig ==>
-                    parent.setEsquerda(no.getDireita());
-                    no.setDireita(parent);
-                    //no.setParent(parent.getParent());
-                    //parent.setParent(no);
+                    no.zig();
                 } else {
                     //zag <==
-                    parent.setDireita(no.getEsquerda());
-                    no.setEsquerda(parent);
-                    //no.setParent(parent.getParent());
-                    //parent.setParent(no);
+                    no.zag();
                 }
                 parent = no.getParent();
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             System.out.println("Um erro ocorreu");
         }
-    }
-
-    public void exibir() {
     }
 }

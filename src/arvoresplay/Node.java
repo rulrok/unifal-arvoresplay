@@ -110,11 +110,18 @@ public class Node {
      * @return
      */
     public Node getParent() {
-        if (dir != null) {
-            if (dir.esq == this) {
+        if (dir != null){
+            if (dir.esq == this){
+                //Não tem irmão
                 return dir;
             } else {
-                return dir.dir;
+                if (dir.dir != null && dir.dir.esq == this){
+                    //Filho da esquerda
+                    return dir.dir;
+                } else {
+                    //Filho da direita
+                    return dir;
+                }
             }
         } else {
             return null;
@@ -219,20 +226,112 @@ public class Node {
     }
 
     public void zag() {
-        if (esq == null) {
-            //Não tem nenhum filho
-        } else if (esq.dir != this) {
-            //Tem dois filhos
-        } else {
-            if (esq.getInfo().compareTo(this.getInfo()) < 0) {
-                //Tem um filho a esquerda
+        Node pai, T1, T2, T3;
+        pai = this.getParent();
+        if (esq != null) {
+            if (esq.dir != this) {
+                T2 = esq;
+                T3 = esq.dir;
             } else {
-                //Tem um filho a direita
+                if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                    T2 = esq;
+                    T3 = null;
+                } else {
+                    T2 = null;
+                    T3 = esq;
+                }
+            }
+        } else {
+            T2 = null;
+            T3 = null;
+
+        }
+
+        T1 = pai.esq;
+        if (T1 != null && T1 == this) {
+            T1 = null;
+        }
+        else {
+            T1 = pai.esq;
+        }
+
+        this.dir = pai.dir;
+        if (T3 != null) {
+            pai.dir = T3;
+            T3.dir = this;
+        } else {
+            pai.dir = this;
+        }
+
+        this.esq = pai;
+        if (T2 != null) {
+            T2.dir = pai;
+            if (T1 != null) {
+                T1.dir = T2;
+            } else {
+                pai.esq = T2;
+            }
+        } else {
+            if (T1 != null) {
+                T1.dir = pai;
+            } else {
+                pai.esq = null;
             }
         }
     }
 
     public void zig() {
+        Node pai, T1, T2, T3;
+        pai = this.getParent();
+        if (esq != null) {
+            if (esq.dir != this) {
+                T1 = esq;
+                T2 = esq.dir;
+            } else {
+                if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                    T1 = esq;
+                    T2 = null;
+                } else {
+                    T1 = null;
+                    T2 = esq;
+                }
+            }
+        } else {
+            T1 = null;
+            T2 = null;
+
+        }
+
+        T3 = dir;
+        if (T3 != null && T3.esq == this) {
+            T3 = null;
+        }
+
+        this.dir = pai.dir;
+        pai.dir = this;
+        if (T1 != null) {
+            T1.dir = pai;
+        } else {
+            this.esq = pai;
+        }
+
+        if (T3 != null) {
+            T3.dir = pai;
+        }
+        if (T2 != null) {
+            if (T3 != null) {
+                T2.dir = T3;
+                pai.esq = T2;
+            } else {
+                T2.dir = pai;
+            }
+        } else {
+            if (T3 != null) {
+                pai.esq = T3;
+            } else {
+                pai.esq = null;
+            }
+        }
     }
 
     /**
@@ -258,11 +357,21 @@ public class Node {
         b.setDireita(c);
         b.setEsquerda(a);
 
-        b.setDireita(null);
-        b.setDireita(d);
-//        b.setEsquerda(null);
-//        b.setDireita(null);
         System.out.println(b.getEsquerda());
         System.out.println(a.getParent());
+        System.out.println("Transformação:");
+         System.out.println("Esquerda de B: " + b.getEsquerda());
+        System.out.println("Direita de  B: " + b.getDireita());
+        System.out.println("Pai de A: " + a.getParent());
+        System.out.println("Esquerda de A: " + a.getEsquerda());
+        System.out.println("Direita de  A: "+a.getDireita());
+        //a.zig();
+        c.zag();
+        System.out.println("Transformação:");
+        System.out.println("Esquerda de B: " + b.getEsquerda());
+        System.out.println("Direita de  B: " + b.getDireita());
+        System.out.println("Pai de A: " + a.getParent());
+        System.out.println("Esquerda de A: " + a.getEsquerda());
+        System.out.println("Direita de  A: "+a.getDireita());
     }
 }

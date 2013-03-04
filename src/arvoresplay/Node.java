@@ -20,8 +20,12 @@ public class Node {
         this.dir = null;
         this.info = info;
     }
-
-
+    
+    public String getInfo() {
+        
+        return this.info;
+    }
+    
     public Node getDireita() {
 //        if (esq != null) {
 //            if (esq.dir != this) {
@@ -68,7 +72,7 @@ public class Node {
         return foundNode;
     }
     
-    public Node getRoot(){
+    public Node getParent(){
         if (dir.esq != null){
             if (dir.esq == this){
                 return dir;

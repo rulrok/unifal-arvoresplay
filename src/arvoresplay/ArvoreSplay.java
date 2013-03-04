@@ -11,7 +11,7 @@ package arvoresplay;
 
 public class ArvoreSplay {
 
-    private Node raiz;
+    private Node root;
 
     public ArvoreSplay() {
     }
@@ -20,9 +20,48 @@ public class ArvoreSplay {
     }
 
     public void remover(String value) {
+        
+        Node result;
+        if (( result = consulta(value, root)) != null) {
+
+            splay(consulta(value));
+
+            Node aux = getRaiz();
+
+            if (aux != null && aux.getInfo().equals(value)) { //Caso a raiz seja diferente de null e ela possua o exatamente o valor buscado
+
+                if (aux.getEsquerda() != null) { //Caso não exista sub-arvore esquerda
+
+                    root = aux.getDireita();
+
+                    aux.setDireita(null);
+
+                    if (root != null) {
+                        root.setParent(null);
+                    }
+                } else {
+                    
+                    Node esq = aux.getEsquerda();
+                    esq.setParent(null);
+                    aux.setEsquerda(null);
+                    aux.setDireita(null);
+                    result = consulta(value, esq);
+                    splay(result);
+                    result.setParent(null);
+                    root = result;
+                    result.setDireita(null);
+                }
+        }
+    
     }
 
-    public void consultar(String value) {
+    public void inserir(String value) {
+    }
+
+    public String consulta(String value) {
+    }
+
+    public void exibir() {
     }
 
     private void splay(Node no) {

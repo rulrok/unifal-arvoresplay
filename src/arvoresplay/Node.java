@@ -1,31 +1,56 @@
 /*+---------------------------------------------------------------------+
-| UNIFAL – Universidade Federal de Alfenas.                             |
-| BACHARELADO EM CIENCIA DA COMPUTACAO.                                 |
-| Atividade.: 1 – Arvore Splay                                          |
-| Disciplina: Estrutura de Dados II                                     |
-| Professor.: Luiz Eduardo da Silva                                     |
-| Aluno(s)..: Alberto Carilo, Daniel Rey, Gabriela Moreira, Reuel Ramos |
-| Data......: 08/03/2013                                                |
-+-----------------------------------------------------------------------+*/
+ | UNIFAL – Universidade Federal de Alfenas.                             |
+ | BACHARELADO EM CIENCIA DA COMPUTACAO.                                 |
+ | Atividade.: 1 – Arvore Splay                                          |
+ | Disciplina: Estrutura de Dados II                                     |
+ | Professor.: Luiz Eduardo da Silva                                     |
+ | Aluno(s)..: Alberto Carilo, Daniel Rey, Gabriela Moreira, Reuel Ramos |
+ | Data......: 08/03/2013                                                |
+ +-----------------------------------------------------------------------+*/
 package arvoresplay;
 
+/**
+ * Classe que irá representar um objeto Nó da árvore Splay. A classe nó possui
+ * uma interface pública básica para operações comuns, como colocar um nó a
+ * direita ou a esquerda de um determinado nó. A informação do nó será
+ * determinada apenas na criação do nó; após isso, não é possível alterar esse
+ * valor.
+ *
+ * @author rulrok
+ */
 public class Node {
 
     private Node dir;
     private Node esq;
     private String info;
 
+    /**
+     * Constrói um objeto Node, contendo a informação que é passada por
+     * parâmetro. Após a criação, o seu conteúdo não pode ser alterado. Por
+     * padrão, getEsquerda() e getDireita() retornam NULL.
+     *
+     * @param info - Valor do Nó
+     */
     public Node(String info) {
         this.esq = null;
         this.dir = null;
         this.info = info;
     }
-    
+
+    /**
+     *
+     * @return Obtém a informação armazenada no nó.
+     */
     public String getInfo() {
-        
-        return this.info;
+        return info;
     }
-    
+
+    /**
+     * Obtém o nó que está à direita do nó corrente. Se nenhum nó está definido,
+     * NULL é então retornado.
+     *
+     * @return
+     */
     public Node getDireita() {
 //        if (esq != null) {
 //            if (esq.dir != this) {
@@ -41,6 +66,12 @@ public class Node {
         return getNode(Lado.DIREITO);
     }
 
+    /**
+     * Obtém o nó que está à esquerda do nó corrente. Se nenhum nó está
+     * definido, NULL é então retornado.
+     *
+     * @return
+     */
     public Node getEsquerda() {
 //        if (esq != null) {
 //            if (esq.dir != this) {
@@ -58,7 +89,7 @@ public class Node {
 
     private Node getNode(Lado lado) {
         Node foundNode;
-        if (esq != null) {
+        if (this.esq != null) {
             if (esq.dir != this) {
                 foundNode = (lado == Lado.ESQUERDO ? esq : esq.dir);
             } else if (esq.dir == this && esq.info.compareTo(this.info) < 0) {
@@ -71,53 +102,276 @@ public class Node {
         }
         return foundNode;
     }
-    
-    public Node getParent(){
-        if (dir.esq != null){
+
+    /**
+     * Retorna o objeto Node que é pai do nó corrente. NULL é retornado se o nó
+     * for a raiz da árvore.
+     *
+     * @return
+     */
+    public Node getParent() {
+        if (dir != null){
             if (dir.esq == this){
+                //Não tem irmão
                 return dir;
             } else {
-                return dir.dir;
+                if (dir.dir != null && dir.dir.esq == this){
+                    //Filho da esquerda
+                    return dir.dir;
+                } else {
+                    //Filho da direita
+                    return dir;
+                }
             }
         } else {
-            return dir.dir;
+            return null;
         }
     }
 
-    public void setDireita(Node node) {
-//        if (this.getDireita() == null) {
-        if (this.getEsquerda() == null) {
-            esq = node;
-            esq.dir = this;
+    /**
+     * Define como nó a direita do nó corrente, o object Node que é passado como
+     * parâmetro. Caso um nó já exista a direita, apenas é permitido definir
+     * setDireita(NULL), caso contrário, uma excessão é lançada; além disso, se
+     * você tentar definir um nó a direita com um valor que fere a propriedade
+     * de árvore de busca, uma excessão também é lançada. Se for inserido um nó
+     * com o mesmo valor do nó corrente, nada é feito.
+     *
+     * @param node Nó que será definido a direita do nó corrente.
+     * @throws Exception Se você tentar definir um nó, sendo que outro já existe
+     * a direita, ou então um nó com um valor menor que o nó corrente.
+     */
+    public void setDireita(Node node) throws Exception {
+        if (node != null && node.getInfo().compareTo(this.getInfo()) < 0) {
+            throw new Exception("Valor " + node.getInfo() + " não pode estar a direita de " + this.getInfo());
+        }
+        if (esq == null) {
+            //Não tem nenhum filho
+            if (node != null) {
+                esq = node;
+                node.dir = this;
+            }
+        } else if (esq.dir != this) {
+            //Tem dois filhos
+            if (node != null) {
+                throw new Exception("Já possui um valor a direita");
+            } else {
+                esq.dir.dir = null;
+                esq.dir = this;
+            }
         } else {
-            esq.dir = node;
-            esq.dir.dir = this;
+            if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                //Tem um filho a esquerda
+                esq.dir = node;
+                node.dir = this;
+            } else {
+                //Tem um filho a direita
+                if (node != null) {
+                    throw new Exception("Já possui um valor a direita");
+                } else {
+                    esq.dir = null;
+                    esq = null;
+                }
+            }
         }
-//        } else {
-//            if (this.getEsquerda() == null) {
-//                esq = node;
-//                esq.dir = this;
-//            } else {
-//                esq.dir = node;
-//                esq.dir.dir = this;
-//            }
-//        }
-//    }
     }
 
-    public void setEsquerda(Node node) {
-        if (this.getDireita() == null) {
-            esq = node;
-            esq.dir = this;
+    /**
+     * Define como nó a esquerda do nó corrente, o object Node que é passado
+     * como parâmetro. Caso um nó já exista a esquerda, apenas é permitido
+     * definir setEsquerda(NULL), caso contrário, uma excessão é lançada; além
+     * disso, se você tentar definir um nó a esquerda com um valor que fere a
+     * propriedade de árvore de busca, uma excessão também é lançada. Se for
+     * inserido um nó com o mesmo valor do nó corrente, nada é feito.
+     *
+     * @param node Nó que será definido a esquerda do nó corrente.
+     * @throws Exception Se você tentar definir um nó, sendo que outro já existe
+     * a esquerda, ou então um nó com um valor maior que o nó corrente.
+     */
+    public void setEsquerda(Node node) throws Exception {
+        if (node != null && node.getInfo().compareTo(this.getInfo()) > 0) {
+            throw new Exception("Valor " + node.getInfo() + " não pode estar a esquerda de " + this.getInfo());
+        }
+        if (esq == null) {
+            //Não tem nenhum filho
+            if (node != null) {
+                esq = node;
+                node.dir = this;
+            }
+        } else if (esq.dir != this) {
+            //Tem dois filhos
+            if (node != null) {
+                throw new Exception("Já possui um valor a direita");
+            } else {
+                Node aux = esq.dir;
+                esq.dir = null;
+                esq = aux;
+            }
         } else {
-            Node aux = esq;
-            esq = node;
-            esq.dir = aux;
+            if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                //Tem um filho a esquerda
+                if (node != null) {
+                    throw new Exception("Já possui um valor a direita");
+                } else {
+                    esq.dir = null;
+                    esq = null;
+                }
+            } else {
+                //Tem um filho a direita
+                Node aux = esq;
+                esq = node;
+                node.dir = aux;
+                aux = null;
+            }
         }
     }
 
-    enum Lado {
+    public void zag() {
+        Node pai, T1, T2, T3;
+        pai = this.getParent();
+        if (esq != null) {
+            if (esq.dir != this) {
+                T2 = esq;
+                T3 = esq.dir;
+            } else {
+                if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                    T2 = esq;
+                    T3 = null;
+                } else {
+                    T2 = null;
+                    T3 = esq;
+                }
+            }
+        } else {
+            T2 = null;
+            T3 = null;
+
+        }
+
+        T1 = pai.esq;
+        if (T1 != null && T1 == this) {
+            T1 = null;
+        }
+        else {
+            T1 = pai.esq;
+        }
+
+        this.dir = pai.dir;
+        if (T3 != null) {
+            pai.dir = T3;
+            T3.dir = this;
+        } else {
+            pai.dir = this;
+        }
+
+        this.esq = pai;
+        if (T2 != null) {
+            T2.dir = pai;
+            if (T1 != null) {
+                T1.dir = T2;
+            } else {
+                pai.esq = T2;
+            }
+        } else {
+            if (T1 != null) {
+                T1.dir = pai;
+            } else {
+                pai.esq = null;
+            }
+        }
+    }
+
+    public void zig() {
+        Node pai, T1, T2, T3;
+        pai = this.getParent();
+        if (esq != null) {
+            if (esq.dir != this) {
+                T1 = esq;
+                T2 = esq.dir;
+            } else {
+                if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                    T1 = esq;
+                    T2 = null;
+                } else {
+                    T1 = null;
+                    T2 = esq;
+                }
+            }
+        } else {
+            T1 = null;
+            T2 = null;
+
+        }
+
+        T3 = dir;
+        if (T3 != null && T3.esq == this) {
+            T3 = null;
+        }
+
+        this.dir = pai.dir;
+        pai.dir = this;
+        if (T1 != null) {
+            T1.dir = pai;
+        } else {
+            this.esq = pai;
+        }
+
+        if (T3 != null) {
+            T3.dir = pai;
+        }
+        if (T2 != null) {
+            if (T3 != null) {
+                T2.dir = T3;
+                pai.esq = T2;
+            } else {
+                T2.dir = pai;
+            }
+        } else {
+            if (T3 != null) {
+                pai.esq = T3;
+            } else {
+                pai.esq = null;
+            }
+        }
+    }
+
+    /**
+     * Exibe o valor do Nó na saída padrão (console).
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return "[ " + info + " ]";
+    }
+
+    private enum Lado {
 
         ESQUERDO, DIREITO;
+    }
+
+    public static void main(String[] args) throws Exception {
+        Node a = new Node("a");
+        Node b = new Node("b");
+        Node c = new Node("c");
+        Node d = new Node("d");
+        b.setDireita(c);
+        b.setEsquerda(a);
+
+        System.out.println(b.getEsquerda());
+        System.out.println(a.getParent());
+        System.out.println("Transformação:");
+         System.out.println("Esquerda de B: " + b.getEsquerda());
+        System.out.println("Direita de  B: " + b.getDireita());
+        System.out.println("Pai de A: " + a.getParent());
+        System.out.println("Esquerda de A: " + a.getEsquerda());
+        System.out.println("Direita de  A: "+a.getDireita());
+        //a.zig();
+        c.zag();
+        System.out.println("Transformação:");
+        System.out.println("Esquerda de B: " + b.getEsquerda());
+        System.out.println("Direita de  B: " + b.getDireita());
+        System.out.println("Pai de A: " + a.getParent());
+        System.out.println("Esquerda de A: " + a.getEsquerda());
+        System.out.println("Direita de  A: "+a.getDireita());
     }
 }

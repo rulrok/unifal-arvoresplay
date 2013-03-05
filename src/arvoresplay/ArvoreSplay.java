@@ -148,8 +148,6 @@ public class ArvoreSplay {
             }
 
         }
-
-
     }
 
     public String consulta(String value) {
@@ -176,5 +174,35 @@ public class ArvoreSplay {
         } catch (Exception e) {
             System.out.println("Um erro ocorreu");
         }
+    }
+
+    public void exibir() {
+    }
+    /*
+     private Object getRaiz() {
+     throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+     }*/
+
+    private Node consulta(String value, Node origin) {
+        Node raiz = origin;
+        Node aux;
+        if (raiz == null) {
+            return null; // se a arvore for vazia retorna null
+        } else {
+            //Enquanto o valor nao for igual ao da raiz OU a raiz nao tiver nenhum filho.
+            while ((raiz.getInfo().compareTo(value) != 0) && (raiz.getDireita() != null || raiz.getEsquerda() != null)) {
+                aux = raiz;
+                if (raiz.getInfo().compareTo(value) > 0) {
+                    raiz = raiz.getEsquerda();
+                } else {
+                    raiz = raiz.getDireita();
+                }
+                if (raiz == null) {
+                    return aux;
+                }
+            }
+        }
+
+        return raiz;
     }
 }

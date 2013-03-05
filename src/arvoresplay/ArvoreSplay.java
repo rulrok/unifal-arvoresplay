@@ -9,6 +9,9 @@
  +-----------------------------------------------------------------------+*/
 package arvoresplay;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 public class ArvoreSplay {
 
     private Node root;
@@ -21,39 +24,131 @@ public class ArvoreSplay {
 
     public void remover(String value) {
 
-        Node result;
-        if ((result = consulta(value, root)) != null) {
+        Node resultado = consulta(value, root);
 
-            splay(consulta(value));
+        if (!resultado.getInfo().equals(value)) {
+            //não existe o valor na arvore
+        } else {
+            //existe o valor na árvore
+            if (resultado.getEsquerda() != null) {
+                //caso resultado tenha a subarvore esquerda
 
-            Node aux = getRaiz();
+                Node esq = resultado.getEsquerda();
+                Node dir = resultado.getDireita();
 
-            if (aux != null && aux.getInfo().equals(value)) { //Caso a raiz seja diferente de null e ela possua o exatamente o valor buscado
+                Node search = esq;
+                while (search.getDireita() != null) {
 
-                if (aux.getEsquerda() != null) { //Caso não exista sub-arvore esquerda
+                    search = search.getDireita();
 
-                    root = aux.getDireita();
+                }
 
-                    aux.setDireita(null);
+                Node pai = resultado.getParent();
+                Node parent = search.getParent();
+                Node searchChild = search.getEsquerda();
 
-                    if (root != null) {
-                        root.setParent(null);
+                if (pai != null) { //caso não seja a raiz
+                    try {
+                        if (search != esq) {
+
+                            parent.setDireita(null);
+                            search.setEsquerda(null);
+                            parent.setDireita(searchChild);
+                            pai.setEsquerda(null);
+                            resultado.setDireita(null);
+                            resultado.setEsquerda(null);
+                            resultado = null;
+                            search.setDireita(dir);
+                            search.setEsquerda(esq);
+                            pai.setEsquerda(search);
+                            splay(pai);
+
+                        } else {
+                            search = null;
+                            resultado.setDireita(null);
+                            resultado.setEsquerda(null);
+                            esq.setDireita(dir);
+                            pai.setEsquerda(null);
+                            resultado = null;
+                            pai.setEsquerda(esq);
+                            splay(pai);
+                        }
+
+                    } catch (Exception ex) {
+                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 } else {
+                    try {
+                        //caso ele seja a raiz
+                        parent.setDireita(null);
+                        search.setEsquerda(null);
+                        parent.setDireita(searchChild);
+                        resultado.setDireita(null);
+                        resultado.setEsquerda(null);
+                        resultado = null;
+                        search.setDireita(dir);
+                        search.setEsquerda(esq);
+                        splay(parent);
+                    } catch (Exception ex) {
+                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                    }
 
-                    Node esq = aux.getEsquerda();
-                    esq.setParent(null);
-                    aux.setEsquerda(null);
-                    aux.setDireita(null);
-                    result = consulta(value, esq);
-                    splay(result);
-                    result.setParent(null);
-                    root = result;
-                    result.setDireita(null);
                 }
+            } else if (resultado.getDireita() != null) {
+                //caso resultado tenha a subarvore direita
+                Node dir = resultado.getDireita();
+                Node search = dir;
+                while (search.getEsquerda() != null) {
+
+                    search = search.getEsquerda();
+
+                }
+
+                Node pai = resultado.getParent();
+                Node parent = search.getParent();
+                Node searchChild = search.getDireita();
+
+                if (pai != null) {
+                    //não é raiz
+                    try {
+                        parent.setEsquerda(null);
+                        search.setDireita(null);
+                        parent.setEsquerda(searchChild);
+                        resultado.setDireita(null);
+                        pai.setDireita(null);
+                        resultado = null;
+                        if (search != dir) {
+                            search.setDireita(dir);
+                        }
+                        pai.setDireita(search);
+                        splay(pai);
+                    } catch (Exception ex) {
+                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+
+                } else {
+                    try {
+                        //é raiz
+                        search.setDireita(null);
+                        resultado.setDireita(null);
+                        resultado = null;
+                        parent = null;
+                        dir.setDireita(searchChild);
+                        if (dir != search) {
+                            search.setDireita(dir);
+                        }
+                    } catch (Exception ex) {
+                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+
+                }
+
+            } else {
+                //não tenha nenhuma subarvore
             }
 
         }
+
 
     }
 
@@ -61,7 +156,7 @@ public class ArvoreSplay {
         return null;
     }
 
-    public String consulta(String value, Node origin) {
+    public Node consulta(String value, Node origin) {
         return null;
     }
 

@@ -35,7 +35,7 @@ public class ArvoreSplay extends Panel {
         mudada = true;
         root = null;
     }
-
+    
     public void inserir(String value) {
     }
 

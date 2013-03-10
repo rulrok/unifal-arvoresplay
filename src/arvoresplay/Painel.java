@@ -78,6 +78,8 @@ public class Painel extends javax.swing.JApplet {
         jTB_ligarSplay = new javax.swing.JToggleButton();
         jP_areaDesenho = new javax.swing.JPanel();
 
+        setMinimumSize(new java.awt.Dimension(524, 508));
+
         buttonGroup1.add(jRB_inserir);
         jRB_inserir.setSelected(true);
         jRB_inserir.setText("Inserir");

@@ -9,14 +9,31 @@
  +-----------------------------------------------------------------------+*/
 package arvoresplay;
 
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.Panel;
+import java.awt.Toolkit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class ArvoreSplay {
+public class ArvoreSplay extends Panel {
 
+    boolean mudada;
+    Graphics offgraphics;
+    Image offscreen;
+    Dimension offscreensize;
+    Image img;
+    final Color nodeColor = new Color(100, 220, 100);
     private Node root;
 
     public ArvoreSplay() {
+        Toolkit kit = Toolkit.getDefaultToolkit();
+        img = kit.getImage(getClass().getResource("/arvoresplay/amarelo.gif"));
+        setMinimumSize(new Dimension(100, 100));
+        mudada = true;
+        root = null;
     }
 
     public void inserir(String value) {
@@ -148,40 +165,14 @@ public class ArvoreSplay {
             }
 
         }
+        mudada = true;
+        repaint();
     }
 
-    public String consulta(String value) {
-        return null;
+    public String consultar(String value) {
+        Node retorno = consulta(value, root);
+        return (retorno != null ? retorno.getInfo() : "NULL");
     }
-
-    public Node consulta(String value, Node origin) {
-        return null;
-    }
-
-    private void splay(Node no) {
-        Node parent = no.getParent();
-        try {
-            while (parent != null) {
-                if (no.getInfo().compareTo(parent.getInfo()) < 0) {
-                    //zig ==>
-                    no.zig();
-                } else {
-                    //zag <==
-                    no.zag();
-                }
-                parent = no.getParent();
-            }
-        } catch (Exception e) {
-            System.out.println("Um erro ocorreu");
-        }
-    }
-
-    public void exibir() {
-    }
-    /*
-     private Object getRaiz() {
-     throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-     }*/
 
     private Node consulta(String value, Node origin) {
         Node raiz = origin;
@@ -203,6 +194,97 @@ public class ArvoreSplay {
             }
         }
 
+        mudada = true;
+        repaint();
         return raiz;
+    }
+
+    private void splay(Node no) {
+        Node parent = no.getParent();
+        try {
+            while (parent != null) {
+                if (no.getInfo().compareTo(parent.getInfo()) < 0) {
+                    //zig ==>
+                    no.zig();
+                } else {
+                    //zag <==
+                    no.zag();
+                }
+                parent = no.getParent();
+            }
+        } catch (Exception e) {
+            System.out.println("Um erro ocorreu");
+        }
+        mudada = true;
+        repaint();
+    }
+
+    /*
+     * *********************************************************************
+     */
+    @Override
+    public void paint(Graphics g) {
+        Dimension d = getSize();
+        if (offscreen == null || d.width != offscreensize.width || d.height != offscreensize.height) {
+            offscreen = createImage(d.width, d.height);
+            offscreensize = d;
+            offgraphics = offscreen.getGraphics();
+            offgraphics.setFont(getFont());
+        }
+        offgraphics.setColor(getBackground());
+        offgraphics.fillRect(0, 0, d.width, d.height);
+        if (mudada) {
+            int col = calculaPosicaoNo(root, 10, 50);
+            posicaoCentral(root, (d.width - col) / 2);
+            mudada = false;
+        }
+        desenhaNo(offgraphics, root);
+        g.drawImage(offscreen, 0, 0, null);
+    }
+
+    public void desenhaNo(Graphics g, Node n) {
+        if (n != null) {
+            int x = (int) n.x;
+            int y = (int) n.y;
+            g.setColor(Color.BLACK);
+            if (n.getEsquerda() != null) {
+                Node esq = n.getEsquerda();
+                int x1 = (int) esq.x;
+                int y1 = (int) esq.y;
+                g.drawLine(x, y, x1, y1);
+                desenhaNo(g, esq);
+            }
+            if (n.getDireita() != null) {
+                Node dir = n.getDireita();
+                int x1 = (int) dir.x;
+                int y1 = (int) dir.y;
+                g.drawLine(x, y, x1, y1);
+                desenhaNo(g, dir);
+            }
+            g.setColor(Color.LIGHT_GRAY);
+            g.drawLine(x + 3, 0, x + 3, y);
+            g.setColor(Color.BLACK);
+            g.drawImage(img, x - 9, y - 9, this);
+            g.drawString(n.getInfo(), x - 3, y + 8);
+        }
+    }
+
+    public int calculaPosicaoNo(Node n, int lin, int col) {
+        if (n != null) {
+            col = calculaPosicaoNo(n.getEsquerda(), lin + 30, col);
+            n.y = lin;
+            n.x = col;
+            col = col + 15;
+            col = calculaPosicaoNo(n.getDireita(), lin + 30, col);
+        }
+        return col;
+    }
+
+    public void posicaoCentral(Node n, int delta) {
+        if (n != null) {
+            n.x += delta;
+            posicaoCentral(n.getEsquerda(), delta);
+            posicaoCentral(n.getDireita(), delta);
+        }
     }
 }

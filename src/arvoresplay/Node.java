@@ -23,6 +23,8 @@ public class Node {
     private Node dir;
     private Node esq;
     private String info;
+    public int x;
+    public int y;
 
     /**
      * Constrói um objeto Node, contendo a informação que é passada por
@@ -110,12 +112,12 @@ public class Node {
      * @return
      */
     public Node getParent() {
-        if (dir != null){
-            if (dir.esq == this){
+        if (dir != null) {
+            if (dir.esq == this) {
                 //Não tem irmão
                 return dir;
             } else {
-                if (dir.dir != null && dir.dir.esq == this){
+                if (dir.dir != null && dir.dir.esq == this) {
                     //Filho da esquerda
                     return dir.dir;
                 } else {
@@ -250,8 +252,7 @@ public class Node {
         T1 = pai.esq;
         if (T1 != null && T1 == this) {
             T1 = null;
-        }
-        else {
+        } else {
             T1 = pai.esq;
         }
 
@@ -349,29 +350,22 @@ public class Node {
         ESQUERDO, DIREITO;
     }
 
-    public static void main(String[] args) throws Exception {
-        Node a = new Node("a");
-        Node b = new Node("b");
-        Node c = new Node("c");
-        Node d = new Node("d");
-        b.setDireita(c);
-        b.setEsquerda(a);
-
-        System.out.println(b.getEsquerda());
-        System.out.println(a.getParent());
-        System.out.println("Transformação:");
-         System.out.println("Esquerda de B: " + b.getEsquerda());
-        System.out.println("Direita de  B: " + b.getDireita());
-        System.out.println("Pai de A: " + a.getParent());
-        System.out.println("Esquerda de A: " + a.getEsquerda());
-        System.out.println("Direita de  A: "+a.getDireita());
-        //a.zig();
-        c.zag();
-        System.out.println("Transformação:");
-        System.out.println("Esquerda de B: " + b.getEsquerda());
-        System.out.println("Direita de  B: " + b.getDireita());
-        System.out.println("Pai de A: " + a.getParent());
-        System.out.println("Esquerda de A: " + a.getEsquerda());
-        System.out.println("Direita de  A: "+a.getDireita());
-    }
+//    public static void main(String[] args) throws Exception {
+//        Node a = new Node("a");
+//        Node b = new Node("b");
+//        Node c = new Node("c");
+//        Node d = new Node("d");
+//        b.setDireita(c);
+//        b.setEsquerda(a);
+//        c.setDireita(d);
+//
+//        System.out.printf("[E] B: %s, [D] B: %s\n", b.getEsquerda().getInfo(), b.getDireita().getInfo());
+//        System.out.printf("[E] C: %s, [D] C: %s\n", c.getEsquerda() == null ? "NULL" : c.getEsquerda().getInfo(), c.getDireita().getInfo());
+//        c.zag();
+//        System.out.printf("[E] B: %s, [D] B: %s\n", b.getEsquerda() == null ? "NULL" : b.getEsquerda().getInfo(), b.getDireita() == null ? "NULL" : b.getDireita().getInfo());
+//        System.out.printf("[E] C: %s, [D] C: %s\n", c.getEsquerda() == null ? "NULL" : c.getEsquerda().getInfo(), c.getDireita() == null ? "NULL" : c.getDireita().getInfo());
+//        b.zig();
+//        System.out.printf("[E] B: %s, [D] B: %s\n", b.getEsquerda() == null ? "NULL" : b.getEsquerda().getInfo(), b.getDireita() == null ? "NULL" : b.getDireita().getInfo());
+//        System.out.printf("[E] C: %s, [D] C: %s\n", c.getEsquerda() == null ? "NULL" : c.getEsquerda().getInfo(), c.getDireita() == null ? "NULL" : c.getDireita().getInfo());
+//    }
 }

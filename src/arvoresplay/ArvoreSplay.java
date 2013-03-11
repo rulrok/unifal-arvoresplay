@@ -35,8 +35,36 @@ public class ArvoreSplay extends Panel {
         mudada = true;
         root = null;
     }
-    
-    public void inserir(String value) {
+
+    public void inserir(String value) throws Exception {
+        //        Node no = new Node(value);
+//        if (getRaiz == null){ //Se a árvore estiver vazia, não há possibilidade de fazer o Splay
+//            no.setDireita(null);
+//            no.setEsquerda(null);
+//            setRaiz(no);
+//        } else {
+//            no = splay(value);
+//            setRaiz(no);
+//        }
+        Node no = consulta(value, root); // se arvore for vazia, retorna null. SE nao for vazia retornará o proprio valor ou seu pai.
+        Node noFinal = new Node(value);
+        if (no != null) {            
+            if (!(no.getInfo().equals(value))) {
+                if (no.getInfo().compareTo(value) < 0) {
+                    //Node noFinal = new Node(value);
+                    no.setDireita(noFinal);
+                } else {
+                    //Node noFinal = new Node(value);
+                    no.setEsquerda(noFinal);
+                }
+                //splay(noFinal);
+            } else {
+                splay(no);
+            }
+        } else {
+            root = new Node(value);
+            splay(root);
+        }
     }
 
     public void remover(String value) {

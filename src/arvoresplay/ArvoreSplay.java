@@ -206,7 +206,9 @@ public class ArvoreSplay extends Panel {
 
     public String consultar(String value) {
         Node retorno = consulta(value, root);
-        splay(retorno);
+        if (ligarSplay) {
+            splay(retorno);
+        }
         mudada = true;
         repaint();
         return (retorno != null ? retorno.getInfo() : "NULL");

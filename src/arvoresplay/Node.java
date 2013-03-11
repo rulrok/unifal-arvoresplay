@@ -207,6 +207,7 @@ public class Node {
                 Node aux = esq.dir;
                 esq.dir = null;
                 esq = aux;
+                aux = null;
             }
         } else {
             if (esq.getInfo().compareTo(this.getInfo()) < 0) {
@@ -250,13 +251,13 @@ public class Node {
         }
 
         T1 = pai.esq;
-        if ( T1 == this) {
+        if (T1 == this) {
             T1 = null;
         } else {
             T1 = pai.esq;
         }
-        
-        
+
+
 
         this.dir = pai.dir;
         if (T3 != null) {
@@ -287,54 +288,65 @@ public class Node {
 
     public void zig() {
         Node pai, T1, T2, T3;
+        //Identifica as sub-árvores
         pai = this.getParent();
-        if (esq != null) {
-            if (esq.dir != this) {
-                T1 = esq;
-                T2 = esq.dir;
-            } else {
-                if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+        if (pai != null) {
+            if (esq != null) {
+                if (esq.dir != this) {
                     T1 = esq;
-                    T2 = null;
+                    T2 = esq.dir;
                 } else {
-                    T1 = null;
-                    T2 = esq;
+                    if (esq.getInfo().compareTo(this.getInfo()) < 0) {
+                        T1 = esq;
+                        T2 = null;
+                    } else {
+                        T1 = null;
+                        T2 = esq;
+                    }
                 }
-            }
-        } else {
-            T1 = null;
-            T2 = null;
-
-        }
-
-        T3 = dir;
-        if (T3 != null && T3.esq == this) {
-            T3 = null;
-        }
-
-        this.dir = pai.dir;
-        pai.dir = this;
-        if (T1 != null) {
-            T1.dir = pai;
-        } else {
-            this.esq = pai;
-        }
-
-        if (T3 != null) {
-            T3.dir = pai;
-        }
-        if (T2 != null) {
-            if (T3 != null) {
-                T2.dir = T3;
-                pai.esq = T2;
             } else {
-                T2.dir = pai;
+                T1 = null;
+                T2 = null;
+
             }
-        } else {
-            if (T3 != null) {
-                pai.esq = T3;
+
+            if (dir != pai) {
+                T3 = dir;
             } else {
-                pai.esq = null;
+                T3 = null;
+            }
+
+            //Acerta as ligações
+            this.dir = pai.dir;
+            pai.dir = this;
+
+            if (T1 != null) {
+                esq = T1;
+                T1.dir = pai;
+            } else {
+                esq = pai;
+            }
+//
+//            if (T3 != null) {
+//                T3.dir = pai; //Redundante
+//            }
+
+            if (T2 != null) {
+                if (T3 != null) {
+                    T2.dir = T3;
+                    pai.esq = T2;
+                    T3.dir = pai;
+                } else {
+                    pai.esq = T2;
+                    T2.dir = pai;
+                }
+            } else {
+                if (T3 != null) {
+                    pai.esq = T3;
+                    T3.dir = pai;
+                } else {
+                    pai.esq = null;
+                }
             }
         }
     }
@@ -353,7 +365,6 @@ public class Node {
 
         ESQUERDO, DIREITO;
     }
-
 //    public static void main(String[] args) throws Exception {
 //        Node a = new Node("a");
 //        Node b = new Node("b");

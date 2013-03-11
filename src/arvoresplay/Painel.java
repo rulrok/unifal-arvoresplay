@@ -86,11 +86,6 @@ public class Painel extends javax.swing.JApplet {
         buttonGroup1.add(jRB_inserir);
         jRB_inserir.setSelected(true);
         jRB_inserir.setText("Inserir");
-        jRB_inserir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jRB_inserirActionPerformed(evt);
-            }
-        });
 
         buttonGroup1.add(jRB_consultar);
         jRB_consultar.setText("Consultar");
@@ -107,24 +102,9 @@ public class Painel extends javax.swing.JApplet {
 
         jTB_ligarSplay.setSelected(true);
         jTB_ligarSplay.setText("Ligar splay");
-        jTB_ligarSplay.addChangeListener(new javax.swing.event.ChangeListener() {
-            public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                jTB_ligarSplayStateChanged(evt);
-            }
-        });
         jTB_ligarSplay.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 jTB_ligarSplayItemStateChanged(evt);
-            }
-        });
-        jTB_ligarSplay.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTB_ligarSplayActionPerformed(evt);
-            }
-        });
-        jTB_ligarSplay.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                jTB_ligarSplayPropertyChange(evt);
             }
         });
 
@@ -191,10 +171,6 @@ public class Painel extends javax.swing.JApplet {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jRB_inserirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRB_inserirActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jRB_inserirActionPerformed
-
     private void jTF_valorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTF_valorActionPerformed
         String num;
 //        if (Integer.parseInt(jTF_valor.getText()) < 10) {
@@ -217,18 +193,6 @@ public class Painel extends javax.swing.JApplet {
         jTF_valor.setText("");
         jTF_valor.requestFocus();
     }//GEN-LAST:event_jTF_valorActionPerformed
-
-    private void jTB_ligarSplayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTB_ligarSplayActionPerformed
-        
-    }//GEN-LAST:event_jTB_ligarSplayActionPerformed
-
-    private void jTB_ligarSplayPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_jTB_ligarSplayPropertyChange
-        
-    }//GEN-LAST:event_jTB_ligarSplayPropertyChange
-
-    private void jTB_ligarSplayStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jTB_ligarSplayStateChanged
-        
-    }//GEN-LAST:event_jTB_ligarSplayStateChanged
 
     private void jTB_ligarSplayItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jTB_ligarSplayItemStateChanged
         if (evt.getStateChange() == ItemEvent.SELECTED) {

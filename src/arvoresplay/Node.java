@@ -94,7 +94,7 @@ public class Node {
         if (this.esq != null) {
             if (esq.dir != this) {
                 foundNode = (lado == Lado.ESQUERDO ? esq : esq.dir);
-            } else if (esq.dir == this && esq.info.compareTo(this.info) < 0) {
+            } else if (esq.info.compareTo(this.info) < 0) {
                 foundNode = (lado == Lado.ESQUERDO ? esq : null);
             } else {
                 foundNode = (lado == Lado.ESQUERDO ? null : esq);
@@ -250,11 +250,13 @@ public class Node {
         }
 
         T1 = pai.esq;
-        if (T1 != null && T1 == this) {
+        if ( T1 == this) {
             T1 = null;
         } else {
             T1 = pai.esq;
         }
+        
+        
 
         this.dir = pai.dir;
         if (T3 != null) {
@@ -268,12 +270,14 @@ public class Node {
         if (T2 != null) {
             T2.dir = pai;
             if (T1 != null) {
+                pai.esq = T1;
                 T1.dir = T2;
             } else {
                 pai.esq = T2;
             }
         } else {
             if (T1 != null) {
+                pai.esq = T1;
                 T1.dir = pai;
             } else {
                 pai.esq = null;

@@ -20,6 +20,7 @@ import java.util.logging.Logger;
 
 public class ArvoreSplay extends Panel {
 
+    public boolean ligarSplay = true;
     boolean mudada;
     Graphics offgraphics;
     Image offscreen;
@@ -48,7 +49,7 @@ public class ArvoreSplay extends Panel {
 //        }
         Node no = consulta(value, root); // se arvore for vazia, retorna null. SE nao for vazia retornará o proprio valor ou seu pai.
         Node noFinal = new Node(value);
-        if (no != null) {            
+        if (no != null) {
             if (!(no.getInfo().equals(value))) {
                 if (no.getInfo().compareTo(value) < 0) {
                     //Node noFinal = new Node(value);
@@ -57,14 +58,20 @@ public class ArvoreSplay extends Panel {
                     //Node noFinal = new Node(value);
                     no.setEsquerda(noFinal);
                 }
-                //splay(noFinal);
+                if (ligarSplay) {
+                    splay(noFinal);
+                }
             } else {
-                splay(no);
+                if (ligarSplay) {
+                    splay(no);
+                }
             }
         } else {
             root = new Node(value);
             splay(root);
         }
+        mudada = true;
+        repaint();
     }
 
     public void remover(String value) {
@@ -199,7 +206,11 @@ public class ArvoreSplay extends Panel {
 
     public String consultar(String value) {
         Node retorno = consulta(value, root);
+        splay(retorno);
+        mudada = true;
+        repaint();
         return (retorno != null ? retorno.getInfo() : "NULL");
+
     }
 
     private Node consulta(String value, Node origin) {
@@ -222,8 +233,6 @@ public class ArvoreSplay extends Panel {
             }
         }
 
-        mudada = true;
-        repaint();
         return raiz;
     }
 
@@ -243,6 +252,7 @@ public class ArvoreSplay extends Panel {
         } catch (Exception e) {
             System.out.println("Um erro ocorreu");
         }
+        root = no;
         mudada = true;
         repaint();
     }

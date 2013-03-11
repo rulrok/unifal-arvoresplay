@@ -5,6 +5,9 @@
 package arvoresplay;
 
 import java.awt.BorderLayout;
+import java.awt.event.ItemEvent;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JButton;
 
 /**
@@ -52,7 +55,7 @@ public class Painel extends javax.swing.JApplet {
                     jP_areaDesenho.setLayout(new BorderLayout());
                     jP_areaDesenho.add(gpanel);
                     jTF_valor.requestFocus();
-                    
+
                 }
             });
         } catch (Exception ex) {
@@ -102,7 +105,28 @@ public class Painel extends javax.swing.JApplet {
         buttonGroup1.add(jRB_remover);
         jRB_remover.setText("Remover");
 
+        jTB_ligarSplay.setSelected(true);
         jTB_ligarSplay.setText("Ligar splay");
+        jTB_ligarSplay.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                jTB_ligarSplayStateChanged(evt);
+            }
+        });
+        jTB_ligarSplay.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                jTB_ligarSplayItemStateChanged(evt);
+            }
+        });
+        jTB_ligarSplay.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTB_ligarSplayActionPerformed(evt);
+            }
+        });
+        jTB_ligarSplay.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                jTB_ligarSplayPropertyChange(evt);
+            }
+        });
 
         javax.swing.GroupLayout jP_controlesLayout = new javax.swing.GroupLayout(jP_controles);
         jP_controles.setLayout(jP_controlesLayout);
@@ -180,7 +204,11 @@ public class Painel extends javax.swing.JApplet {
 //        }
         num = jTF_valor.getText();
         if (jRB_inserir.isSelected()) {
-            gpanel.inserir(num);
+            try {
+                gpanel.inserir(num);
+            } catch (Exception ex) {
+                Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
+            }
         } else if (jRB_remover.isSelected()) {
             gpanel.remover(num);
         } else {
@@ -189,6 +217,26 @@ public class Painel extends javax.swing.JApplet {
         jTF_valor.setText("");
         jTF_valor.requestFocus();
     }//GEN-LAST:event_jTF_valorActionPerformed
+
+    private void jTB_ligarSplayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTB_ligarSplayActionPerformed
+        
+    }//GEN-LAST:event_jTB_ligarSplayActionPerformed
+
+    private void jTB_ligarSplayPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_jTB_ligarSplayPropertyChange
+        
+    }//GEN-LAST:event_jTB_ligarSplayPropertyChange
+
+    private void jTB_ligarSplayStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jTB_ligarSplayStateChanged
+        
+    }//GEN-LAST:event_jTB_ligarSplayStateChanged
+
+    private void jTB_ligarSplayItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jTB_ligarSplayItemStateChanged
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            gpanel.ligarSplay = true;
+        } else {
+            gpanel.ligarSplay = false;
+        }
+    }//GEN-LAST:event_jTB_ligarSplayItemStateChanged
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JPanel jP_areaDesenho;

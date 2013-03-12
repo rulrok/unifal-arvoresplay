@@ -275,49 +275,49 @@ public class ArvoreSplay extends Panel {
                         if (pai.getInfo().compareTo(avo.getInfo()) > 0) {
                             //Está a direita do avo
                             //zag <== zag <==
-                            System.out.println("Zag & Zag");
+//                            System.out.println("Zag & Zag");
                             pai.zag();
-                            System.out.println("Zag feito em " + pai);
+//                            System.out.println("Zag feito em " + pai);
                             no.zag();
-                            System.out.println("Zag feito em " + no);
+//                            System.out.println("Zag feito em " + no);
                         } else {
                             //Está a esquerda do avo
-                            System.out.println("Zag & Zig");
+//                            System.out.println("Zag & Zig");
                             //zag <== zig ==>
                             no.zag();
-                            System.out.println("Zag feito em " + no);
+//                            System.out.println("Zag feito em " + no);
                             no.zig();
-                            System.out.println("Zig feito em " + no);
+//                            System.out.println("Zig feito em " + no);
                         }
                     } else {
                         //zag <==
-                        System.out.println("Zag");
+//                        System.out.println("Zag");
                         no.zag();
-                        System.out.println("Apenas um Zag feito em " + no);
+//                        System.out.println("Apenas um Zag feito em " + no);
                     }
                 } else {
                     //Está a esquerda do pai
                     if (avo != null) {
                         if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
                             //zig ==> zig ==>
-                            System.out.println("Zig & Zig");
+//                            System.out.println("Zig & Zig");
                             pai.zig();
-                            System.out.println("Zig feito em " + pai);
+//                            System.out.println("Zig feito em " + pai);
                             no.zig();
-                            System.out.println("Zig feito em " + no);
+//                            System.out.println("Zig feito em " + no);
                         } else {
                             //zig ==> zag <==
-                            System.out.println("Zig & Zag");
+//                            System.out.println("Zig & Zag");
                             no.zig();
-                            System.out.println("Zig feito em " + no);
+//                            System.out.println("Zig feito em " + no);
                             no.zag();
-                            System.out.println("Zag feito em " + no);
+//                            System.out.println("Zag feito em " + no);
                         }
                     } else {
                         //zig ==>
-                        System.out.println("Zig");
+//                        System.out.println("Zig");
                         no.zig();
-                        System.out.println("Apenas um Zig feito em " + no);
+//                        System.out.println("Apenas um Zig feito em " + no);
                     }
                 }
                 System.out.println("\n");

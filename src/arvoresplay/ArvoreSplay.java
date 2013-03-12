@@ -104,7 +104,7 @@ public class ArvoreSplay extends Panel {
 
                         if (search != esq) {
 
-                            //parent.setDireita(null);
+                            parent.setDireita(null);
                             search.setEsquerda(null);
                             parent.setDireita(searchChild);
                             pai.setEsquerda(null);
@@ -114,7 +114,15 @@ public class ArvoreSplay extends Panel {
 //                            esq.setEsquerda(null);
                             search.setDireita(dir);
                             search.setEsquerda(esq);
-                            pai.setEsquerda(search);
+                            
+                            try {
+                                pai.setEsquerda(search);
+                            }catch (Exception e) {
+                                
+                                pai.setDireita(null);
+                                pai.setDireita(esq);
+                                
+                            }
                             splay(pai);
 
                         } else {
@@ -140,6 +148,7 @@ public class ArvoreSplay extends Panel {
                                     pai.setEsquerda(esq);
                                     
                                 }catch (Exception e) {
+                                    
                                     pai.setDireita(null);
                                     pai.setDireita(esq);
                                 }
@@ -159,10 +168,10 @@ public class ArvoreSplay extends Panel {
                 } else {
                     try {
                         //caso ele seja a raiz
-                        //parent.setDireita(null); --Ele não aceita isso
-
+                        
                         if (esq != search) { //caso o nó procurado tenha subarvore direira -- OK
 
+                            parent.setDireita(null);
                             search.setEsquerda(null);
                             parent.setDireita(searchChild);
 
@@ -240,14 +249,17 @@ public class ArvoreSplay extends Panel {
 
                         if (dir != search) {
 
-                            parent = null;
                             resultado.setDireita(null);
                             resultado = null;
+                            
                             dir.setEsquerda(null);
+                            
                             search.setDireita(null);
+                            
                             dir.setEsquerda(searchChild);
-                            search.setDireita(dir);
-                            splay(dir);
+                            search.setDireita(dir);                       
+                            
+                            splay(search);
 
                         } else {
 

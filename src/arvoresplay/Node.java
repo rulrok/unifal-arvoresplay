@@ -163,8 +163,10 @@ public class Node {
         } else {
             if (esq.getInfo().compareTo(this.getInfo()) < 0) {
                 //Tem um filho a esquerda
-                esq.dir = node;
-                node.dir = this;
+                if (node != null) {
+                    esq.dir = node;
+                    node.dir = this;
+                }
             } else {
                 //Tem um filho a direita
                 if (node != null) {

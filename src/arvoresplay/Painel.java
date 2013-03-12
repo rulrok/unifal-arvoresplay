@@ -190,6 +190,8 @@ public class Painel extends javax.swing.JApplet {
         } else {
             gpanel.consultar(num);
         }
+        gpanel.mudada = true;
+        gpanel.repaint();
         jTF_valor.setText("");
         jTF_valor.requestFocus();
     }//GEN-LAST:event_jTF_valorActionPerformed

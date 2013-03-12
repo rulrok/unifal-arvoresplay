@@ -68,10 +68,7 @@ public class ArvoreSplay extends Panel {
             }
         } else {
             root = new Node(value);
-            splay(root);
         }
-        mudada = true;
-        repaint();
     }
 
     public void remover(String value) {
@@ -200,8 +197,6 @@ public class ArvoreSplay extends Panel {
             }
 
         }
-        mudada = true;
-        repaint();
     }
 
     public String consultar(String value) {
@@ -209,8 +204,6 @@ public class ArvoreSplay extends Panel {
         if (ligarSplay) {
             splay(retorno);
         }
-        mudada = true;
-        repaint();
         return (retorno != null ? retorno.getInfo() : "NULL");
 
     }
@@ -239,24 +232,48 @@ public class ArvoreSplay extends Panel {
     }
 
     private void splay(Node no) {
-        Node parent = no.getParent();
+        Node pai = no.getParent();
+        Node avo = pai.getParent();
         try {
-            while (parent != null) {
-                if (no.getInfo().compareTo(parent.getInfo()) < 0) {
-                    //zig ==>
-                    no.zig();
+            while (pai != null) {
+                if (no.getInfo().compareTo(pai.getInfo()) < 0) {
+                    if (avo != null) {
+                        if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
+                            //zag <== zag <==
+                            pai.zag();
+                            no.zag();
+                        } else {
+                            //zag <== zig ==>
+                            no.zag();
+                            no.zig();
+                        }
+                    } else {
+                        //zig ==>
+                        no.zig();
+                    }
                 } else {
-                    //zag <==
-                    no.zag();
+                    if (avo != null) {
+                        if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
+                            //zig ==> zig ==>
+                            pai.zig();
+                            no.zig();
+                        } else {
+                            //zig ==> zag <==
+                            no.zig();
+                            no.zag();
+                        }
+                    } else {
+                        //zag <==
+                        no.zag();
+                    }
                 }
-                parent = no.getParent();
+                pai = no.getParent();
             }
         } catch (Exception e) {
             System.out.println("Um erro ocorreu");
+            System.out.println(e);
         }
         root = no;
-        mudada = true;
-        repaint();
     }
 
     /*

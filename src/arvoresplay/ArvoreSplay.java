@@ -223,51 +223,78 @@ public class ArvoreSplay extends Panel {
                     raiz = raiz.getDireita();
                 }
                 if (raiz == null) {
+                    System.out.println("Nó encontrado: " + aux);
                     return aux;
                 }
             }
         }
 
+        System.out.println("Nó encontrado: " + raiz);
         return raiz;
     }
 
     private void splay(Node no) {
         Node pai = no.getParent();
-        Node avo = pai.getParent();
+        Node avo = null;
+        if (pai != null) {
+            avo = pai.getParent();
+        }
         try {
             while (pai != null) {
-                if (no.getInfo().compareTo(pai.getInfo()) < 0) {
+                if (no.getInfo().compareTo(pai.getInfo()) > 0) {
+                    //Está a direita do pai
                     if (avo != null) {
-                        if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
+                        if (pai.getInfo().compareTo(avo.getInfo()) > 0) {
+                            //Está a direita do avo
                             //zag <== zag <==
+                            System.out.println("Zag & Zag");
                             pai.zag();
+                            System.out.println("Zag feito em " + pai);
                             no.zag();
+                            System.out.println("Zag feito em " + no);
                         } else {
+                            //Está a esquerda do avo
+                            System.out.println("Zag & Zig");
                             //zag <== zig ==>
                             no.zag();
+                            System.out.println("Zag feito em " + no);
                             no.zig();
-                        }
-                    } else {
-                        //zig ==>
-                        no.zig();
-                    }
-                } else {
-                    if (avo != null) {
-                        if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
-                            //zig ==> zig ==>
-                            pai.zig();
-                            no.zig();
-                        } else {
-                            //zig ==> zag <==
-                            no.zig();
-                            no.zag();
+                            System.out.println("Zig feito em " + no);
                         }
                     } else {
                         //zag <==
+                        System.out.println("Zag");
                         no.zag();
+                        System.out.println("Apenas um Zag feito em " + no);
+                    }
+                } else {
+                    //Está a esquerda do pai
+                    if (avo != null) {
+                        if (pai.getInfo().compareTo(avo.getInfo()) < 0) {
+                            //zig ==> zig ==>
+                            System.out.println("Zig & Zig");
+                            pai.zig();
+                            System.out.println("Zig feito em " + pai);
+                            no.zig();
+                            System.out.println("Zig feito em " + no);
+                        } else {
+                            //zig ==> zag <==
+                            System.out.println("Zig & Zag");
+                            no.zig();
+                            System.out.println("Zig feito em " + no);
+                            no.zag();
+                            System.out.println("Zag feito em " + no);
+                        }
+                    } else {
+                        //zig ==>
+                        System.out.println("Zig");
+                        no.zig();
+                        System.out.println("Apenas um Zig feito em " + no);
                     }
                 }
+                System.out.println("\n");
                 pai = no.getParent();
+                avo = pai.getParent();
             }
         } catch (Exception e) {
             System.out.println("Um erro ocorreu");

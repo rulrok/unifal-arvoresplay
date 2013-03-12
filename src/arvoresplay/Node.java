@@ -220,10 +220,12 @@ public class Node {
                 }
             } else {
                 //Tem um filho a direita
-                Node aux = esq;
-                esq = node;
-                node.dir = aux;
-                aux = null;
+                if (node != null) {
+                    Node aux = esq;
+                    esq = node;
+                    node.dir = aux;
+                    aux = null;
+                }
             }
         }
     }
@@ -263,7 +265,7 @@ public class Node {
 
             this.dir = pai.dir;
             if (avo != null) {
-                if (avo.esq == pai){
+                if (avo.esq == pai) {
                     avo.esq = this;
                 } else {
                     avo.esq.dir = this;

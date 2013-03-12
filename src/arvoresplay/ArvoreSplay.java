@@ -75,6 +75,8 @@ public class ArvoreSplay extends Panel {
 
         Node resultado = consulta(value, root);
 
+        System.out.println("resultadoooooooo " + resultado);
+
         if (!resultado.getInfo().equals(value)) {
             //não existe o valor na arvore
         } else {
@@ -94,34 +96,62 @@ public class ArvoreSplay extends Panel {
 
                 Node pai = resultado.getParent();
                 Node parent = search.getParent();
+
                 Node searchChild = search.getEsquerda();
 
-                if (pai != null) { //caso não seja a raiz
+                if (pai != null) { //caso não seja a raiz -- OK
                     try {
+
                         if (search != esq) {
 
-                            parent.setDireita(null);
+                            //parent.setDireita(null);
                             search.setEsquerda(null);
                             parent.setDireita(searchChild);
                             pai.setEsquerda(null);
                             resultado.setDireita(null);
                             resultado.setEsquerda(null);
                             resultado = null;
+//                            esq.setEsquerda(null);
                             search.setDireita(dir);
                             search.setEsquerda(esq);
                             pai.setEsquerda(search);
                             splay(pai);
 
                         } else {
-                            search = null;
-                            resultado.setDireita(null);
-                            resultado.setEsquerda(null);
-                            esq.setDireita(dir);
-                            pai.setEsquerda(null);
-                            resultado = null;
-                            pai.setEsquerda(esq);
-                            splay(pai);
+
+                            if (resultado.getDireita() == null) { //caso o Nó encontrado não possua subarvore direita -- OK
+                                pai.setEsquerda(null);
+                                pai.setEsquerda(search);
+                                resultado = null;
+                                splay(pai);
+
+                            } else { //caso o Nó encontrado possua subarvore direita -- OK
+
+                                pai.setEsquerda(null);
+
+                                resultado.setEsquerda(null);
+                                resultado.setDireita(null);
+                                resultado = null;
+
+                                esq.setDireita(dir);
+                                
+                                try {
+                                    
+                                    pai.setEsquerda(esq);
+                                    
+                                }catch (Exception e) {
+                                    pai.setDireita(null);
+                                    pai.setDireita(esq);
+                                }
+                                
+
+                                splay(pai);
+
+                                resultado = null;
+                            }
+
                         }
+
 
                     } catch (Exception ex) {
                         Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
@@ -129,15 +159,34 @@ public class ArvoreSplay extends Panel {
                 } else {
                     try {
                         //caso ele seja a raiz
-                        parent.setDireita(null);
-                        search.setEsquerda(null);
-                        parent.setDireita(searchChild);
-                        resultado.setDireita(null);
-                        resultado.setEsquerda(null);
-                        resultado = null;
-                        search.setDireita(dir);
-                        search.setEsquerda(esq);
-                        splay(parent);
+                        //parent.setDireita(null); --Ele não aceita isso
+
+                        if (esq != search) { //caso o nó procurado tenha subarvore direira -- OK
+
+                            search.setEsquerda(null);
+                            parent.setDireita(searchChild);
+
+                            resultado.setDireita(null);
+                            resultado.setEsquerda(null);
+                            resultado = null;
+
+                            search.setDireita(dir);
+                            search.setEsquerda(esq);
+                            splay(search);
+
+                        }
+                        
+                        else { //caso o nó procurado não tenha subarvore direira -- OK
+                            
+                            resultado.setDireita(null);
+                            resultado.setEsquerda(null);
+                            resultado = null;
+                            
+                            esq.setDireita(dir);
+                            splay(esq);
+                            
+                        }
+                        
                     } catch (Exception ex) {
                         Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -150,7 +199,6 @@ public class ArvoreSplay extends Panel {
                 while (search.getEsquerda() != null) {
 
                     search = search.getEsquerda();
-
                 }
 
                 Node pai = resultado.getParent();
@@ -161,7 +209,7 @@ public class ArvoreSplay extends Panel {
                     //não é raiz
                     try {
 
-                        if (search != dir) {
+                        if (search != dir) { //OK
 
                             parent.setEsquerda(null);
                             search.setDireita(null);
@@ -169,20 +217,18 @@ public class ArvoreSplay extends Panel {
                             resultado.setDireita(null);
                             pai.setDireita(null);
                             resultado = null;
+                            search.setDireita(dir);
                             pai.setDireita(search);
                             splay(pai);
-                        }
-                        
-                        else {
-                            
+
+                        } else {
+
                             pai.setDireita(null);
-                            resultado.setDireita(null);                            
-                            resultado = null;                            
+                            resultado.setDireita(null);
+                            resultado = null;
                             pai.setDireita(dir);
                             splay(pai);
-                            
                         }
-
 
                     } catch (Exception ex) {
                         Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
@@ -191,29 +237,27 @@ public class ArvoreSplay extends Panel {
                 } else {
                     try {
                         //é raiz
-                        
+
                         if (dir != search) {
-                            
-                        parent = null;
-                        resultado.setDireita(null);
-                        resultado = null;
-                        dir.setEsquerda(null);
-                        search.setDireita(null);
-                        dir.setEsquerda(searchChild);
-                        search.setDireita(dir);
-                        splay(dir);
-                        
-                        }
-                        
-                        else {
-                            
+
+                            parent = null;
+                            resultado.setDireita(null);
+                            resultado = null;
+                            dir.setEsquerda(null);
+                            search.setDireita(null);
+                            dir.setEsquerda(searchChild);
+                            search.setDireita(dir);
+                            splay(dir);
+
+                        } else {
+
                             parent = null;
                             resultado.setDireita(null);
                             search = null;
                             searchChild = null;
-                            splay(dir);                            
+                            splay(dir);
                         }
-                        
+
                     } catch (Exception ex) {
                         Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -221,7 +265,28 @@ public class ArvoreSplay extends Panel {
                 }
 
             } else {
-                //não tenha nenhuma subarvore
+                try {
+
+                    if (resultado.getParent() == null) {
+
+                        root = null;
+
+                    } else {
+
+                        Node tmp = resultado.getParent();
+                        tmp.setEsquerda(null);
+                        tmp.setDireita(null);
+                        resultado = null;
+                        splay(tmp);
+                        System.out.println("foooi");
+
+                    }
+
+                } catch (Exception ex) {
+                    Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                }
+
+                System.out.println("entrooou");
             }
 
         }

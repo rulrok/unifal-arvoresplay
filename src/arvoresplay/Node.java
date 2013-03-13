@@ -209,7 +209,6 @@ public class Node {
                 Node aux = esq.dir;
                 esq.dir = null;
                 esq = aux;
-                aux = null;
             }
         } else {
             if (esq.getInfo().compareTo(this.getInfo()) < 0) {
@@ -226,7 +225,6 @@ public class Node {
                     Node aux = esq;
                     esq = node;
                     node.dir = aux;
-                    aux = null;
                 }
             }
         }

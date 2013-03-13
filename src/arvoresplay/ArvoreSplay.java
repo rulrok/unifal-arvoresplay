@@ -76,56 +76,56 @@ public class ArvoreSplay extends Panel {
         Node resultadoConsulta = consulta(value, root);
 
         //System.out.println("resultadoooooooo " + resultado);
+        if (resultadoConsulta != null) {
+            if (!resultadoConsulta.getInfo().equals(value)) {
+                //não existe o valor na arvore
+                splay(resultadoConsulta);
+            } else {
+                //existe o valor na árvore
+                if (resultadoConsulta.getEsquerda() != null) {
+                    //caso resultado tenha a subarvore esquerda
 
-        if (!resultadoConsulta.getInfo().equals(value)) {
-            //não existe o valor na arvore
-            splay(resultadoConsulta);
-        } else {
-            //existe o valor na árvore
-            if (resultadoConsulta.getEsquerda() != null) {
-                //caso resultado tenha a subarvore esquerda
+                    Node esq = resultadoConsulta.getEsquerda();
+                    Node dir = resultadoConsulta.getDireita();
 
-                Node esq = resultadoConsulta.getEsquerda();
-                Node dir = resultadoConsulta.getDireita();
+                    Node noAntecessor = esq;
+                    while (noAntecessor.getDireita() != null) {
 
-                Node noAntecessor = esq;
-                while (noAntecessor.getDireita() != null) {
+                        noAntecessor = noAntecessor.getDireita();
 
-                    noAntecessor = noAntecessor.getDireita();
+                    }
 
-                }
+                    Node paiConsulta = resultadoConsulta.getParent();
+                    Node paiAntecessor = noAntecessor.getParent();
 
-                Node paiConsulta = resultadoConsulta.getParent();
-                Node paiAntecessor = noAntecessor.getParent();
+                    Node esqAntecessor = noAntecessor.getEsquerda();
 
-                Node esqAntecessor = noAntecessor.getEsquerda();
+                    if (paiConsulta != null) { //caso não seja a raiz -- OK
+                        try {
+                            if (noAntecessor != esq) {
+                                //Caso o maior valor dos menores valores não seja o próprio valor a esquerda
+                                paiAntecessor.setDireita(null);
+                                noAntecessor.setEsquerda(null);
+                                paiAntecessor.setDireita(esqAntecessor);
+                                paiConsulta.setEsquerda(null);
+                                resultadoConsulta.setDireita(null);
+                                resultadoConsulta.setEsquerda(null);
+                                resultadoConsulta = null;
+                                noAntecessor.setDireita(dir);
+                                noAntecessor.setEsquerda(esq);
 
-                if (paiConsulta != null) { //caso não seja a raiz -- OK
-                    try {
-                        if (noAntecessor != esq) {
-                            //Caso o maior valor dos menores valores não seja o próprio valor a esquerda
-                            paiAntecessor.setDireita(null);
-                            noAntecessor.setEsquerda(null);
-                            paiAntecessor.setDireita(esqAntecessor);
-                            paiConsulta.setEsquerda(null);
-                            resultadoConsulta.setDireita(null);
-                            resultadoConsulta.setEsquerda(null);
-                            resultadoConsulta = null;
-                            noAntecessor.setDireita(dir);
-                            noAntecessor.setEsquerda(esq);
+                                try {
+                                    paiConsulta.setEsquerda(noAntecessor);
+                                } catch (Exception e) {
 
-                            try {
-                                paiConsulta.setEsquerda(noAntecessor);
-                            } catch (Exception e) {
+                                    paiConsulta.setDireita(null);
+                                    paiConsulta.setDireita(esq);
 
-                                paiConsulta.setDireita(null);
-                                paiConsulta.setDireita(esq);
+                                }
+                                splay(paiConsulta);
 
-                            }
-                            splay(paiConsulta);
-
-                        } else {
-                            //O valor diretamente a esquerda do nó que será removido ocupará seu lugar
+                            } else {
+                                //O valor diretamente a esquerda do nó que será removido ocupará seu lugar
 //                            if (resultadoConsulta.getDireita() == null) { //caso o Nó encontrado não possua subarvore direita -- OK
 //                                paiConsulta.setEsquerda(null);
 //                                paiConsulta.setEsquerda(noAntecessor);
@@ -157,159 +157,160 @@ public class ArvoreSplay extends Panel {
 //
 //                                resultadoConsulta = null;
 //                            }
-                            resultadoConsulta.setEsquerda(null);
-                            resultadoConsulta.setDireita(null);
-                            paiConsulta.setEsquerda(null);
-                            paiAntecessor = null;
-                            resultadoConsulta = null;
-                            esq.setDireita(dir);
-                            paiConsulta.setEsquerda(esq);
-                            splay(paiConsulta);
+                                resultadoConsulta.setEsquerda(null);
+                                resultadoConsulta.setDireita(null);
+                                paiConsulta.setEsquerda(null);
+                                paiAntecessor = null;
+                                resultadoConsulta = null;
+                                esq.setDireita(dir);
+                                paiConsulta.setEsquerda(esq);
+                                splay(paiConsulta);
+                            }
+
+
+                        } catch (Exception ex) {
+                            Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                        }
+                    } else {
+                        try {
+                            //caso ele seja a raiz
+                            if (esq != noAntecessor) {
+                                //O maior dos menores valores não está diretamente a esquerda
+
+                                paiAntecessor.setDireita(null);
+                                noAntecessor.setEsquerda(null);
+                                paiAntecessor.setDireita(esqAntecessor);
+
+                                resultadoConsulta.setDireita(null);
+                                resultadoConsulta.setEsquerda(null);
+                                resultadoConsulta = null;
+
+                                noAntecessor.setDireita(dir);
+                                noAntecessor.setEsquerda(esq);
+                                splay(noAntecessor);
+
+                            } else {
+                                //O maior dos menores valores ESTÁ diretamente a esquerda
+
+                                resultadoConsulta.setDireita(null);
+                                resultadoConsulta.setEsquerda(null);
+                                resultadoConsulta = null;
+
+                                esq.setDireita(dir);
+                                splay(esq);
+
+                            }
+                        } catch (Exception ex) {
+                            Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                         }
 
-
-                    } catch (Exception ex) {
-                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                     }
-                } else {
-                    try {
-                        //caso ele seja a raiz
-                        if (esq != noAntecessor) {
-                            //O maior dos menores valores não está diretamente a esquerda
+                } else if (resultadoConsulta.getDireita() != null) {
+                    //caso resultado tenha a subarvore direita E não tenha a subarvore esquerda
+                    Node dir = resultadoConsulta.getDireita();
+                    Node noSucessor = dir;
+                    while (noSucessor.getEsquerda() != null) {
 
-                            paiAntecessor.setDireita(null);
-                            noAntecessor.setEsquerda(null);
-                            paiAntecessor.setDireita(esqAntecessor);
+                        noSucessor = noSucessor.getEsquerda();
+                    }
 
-                            resultadoConsulta.setDireita(null);
-                            resultadoConsulta.setEsquerda(null);
-                            resultadoConsulta = null;
+                    Node paiConsulta = resultadoConsulta.getParent();
+                    Node paiSucessor = noSucessor.getParent();
+                    Node dirSucessor = noSucessor.getDireita();
 
-                            noAntecessor.setDireita(dir);
-                            noAntecessor.setEsquerda(esq);
-                            splay(noAntecessor);
+                    if (paiConsulta != null) {
+                        //não é raiz
+                        try {
 
-                        } else {
-                            //O maior dos menores valores ESTÁ diretamente a esquerda
+                            if (noSucessor != dir) {
+                                //O sucessor está mais a esquerda possível
+                                paiSucessor.setEsquerda(null);
+                                noSucessor.setDireita(null);
+                                paiSucessor.setEsquerda(dirSucessor);
+                                resultadoConsulta.setDireita(null);
+                                paiConsulta.setDireita(null);
+                                resultadoConsulta = null;
+                                noSucessor.setDireita(dir);
+                                paiConsulta.setDireita(noSucessor);
+                                splay(paiConsulta);
 
-                            resultadoConsulta.setDireita(null);
-                            resultadoConsulta.setEsquerda(null);
-                            resultadoConsulta = null;
+                            } else {
+                                //O nó sucessor está diretamente a direita
+                                paiConsulta.setDireita(null);
+                                resultadoConsulta.setDireita(null);
+                                resultadoConsulta = null;
+                                paiConsulta.setDireita(dir);
+                                splay(paiConsulta);
+                            }
 
-                            esq.setDireita(dir);
-                            splay(esq);
-
+                        } catch (Exception ex) {
+                            Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                         }
-                    } catch (Exception ex) {
-                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
-                    }
-
-                }
-            } else if (resultadoConsulta.getDireita() != null) {
-                //caso resultado tenha a subarvore direita E não tenha a subarvore esquerda
-                Node dir = resultadoConsulta.getDireita();
-                Node noSucessor = dir;
-                while (noSucessor.getEsquerda() != null) {
-
-                    noSucessor = noSucessor.getEsquerda();
-                }
-
-                Node paiConsulta = resultadoConsulta.getParent();
-                Node paiSucessor = noSucessor.getParent();
-                Node dirSucessor = noSucessor.getDireita();
-
-                if (paiConsulta != null) {
-                    //não é raiz
-                    try {
-
-                        if (noSucessor != dir) {
-                            //O sucessor está mais a esquerda possível
-                            paiSucessor.setEsquerda(null);
-                            noSucessor.setDireita(null);
-                            paiSucessor.setEsquerda(dirSucessor);
-                            resultadoConsulta.setDireita(null);
-                            paiConsulta.setDireita(null);
-                            resultadoConsulta = null;
-                            noSucessor.setDireita(dir);
-                            paiConsulta.setDireita(noSucessor);
-                            splay(paiConsulta);
-
-                        } else {
-                            //O nó sucessor está diretamente a direita
-                            paiConsulta.setDireita(null);
-                            resultadoConsulta.setDireita(null);
-                            resultadoConsulta = null;
-                            paiConsulta.setDireita(dir);
-                            splay(paiConsulta);
-                        }
-
-                    } catch (Exception ex) {
-                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
-                    }
-
-                } else {
-                    try {
-                        //é raiz
-
-                        if (dir != noSucessor) {
-
-                            resultadoConsulta.setDireita(null);
-                            resultadoConsulta = null;
-
-                            dir.setEsquerda(null);
-
-                            noSucessor.setDireita(null);
-
-                            dir.setEsquerda(dirSucessor);
-                            noSucessor.setDireita(dir);
-
-                            splay(noSucessor);
-
-                        } else {
-
-                            paiSucessor = null;
-                            resultadoConsulta.setDireita(null);
-                            noSucessor = null;
-                            dirSucessor = null;
-                            splay(dir);
-                        }
-
-                    } catch (Exception ex) {
-                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
-                    }
-
-                }
-
-            } else {
-                try {
-
-                    if (resultadoConsulta.getParent() == null) {
-
-                        root = null;
 
                     } else {
+                        try {
+                            //é raiz
 
-                        Node pai = resultadoConsulta.getParent();
-//                        tmp.setEsquerda(null);
-//                        tmp.setDireita(null);
-                        if (pai.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
-                            //Vou remover uma folha a esquerda do pai
-                            pai.setEsquerda(null);
-                        } else {
-                            //Vou remover uma folha a direita do pai
-                            pai.setEsquerda(null);
+                            if (dir != noSucessor) {
+
+                                resultadoConsulta.setDireita(null);
+                                resultadoConsulta = null;
+
+                                dir.setEsquerda(null);
+
+                                noSucessor.setDireita(null);
+
+                                dir.setEsquerda(dirSucessor);
+                                noSucessor.setDireita(dir);
+
+                                splay(noSucessor);
+
+                            } else {
+
+                                paiSucessor = null;
+                                resultadoConsulta.setDireita(null);
+                                noSucessor = null;
+                                dirSucessor = null;
+                                splay(dir);
+                            }
+
+                        } catch (Exception ex) {
+                            Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
                         }
-                        splay(pai);
 
                     }
 
-                } catch (Exception ex) {
-                    Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                } else {
+                    try {
+
+                        if (resultadoConsulta.getParent() == null) {
+
+                            root = null;
+
+                        } else {
+
+                            Node pai = resultadoConsulta.getParent();
+//                        tmp.setEsquerda(null);
+//                        tmp.setDireita(null);
+                            if (pai.getInfo().compareTo(resultadoConsulta.getInfo()) > 0) {
+                                //Vou remover uma folha a esquerda do pai
+                                pai.setEsquerda(null);
+                            } else {
+                                //Vou remover uma folha a direita do pai
+                                pai.setDireita(null);
+                            }
+                            splay(pai);
+
+                        }
+
+                    } catch (Exception ex) {
+                        Logger.getLogger(ArvoreSplay.class.getName()).log(Level.SEVERE, null, ex);
+                    }
 
 //                System.out.println("entrooou");
-            }
+                }
 
+            }
         }
     }
 

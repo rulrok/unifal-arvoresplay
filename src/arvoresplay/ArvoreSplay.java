@@ -37,6 +37,14 @@ public class ArvoreSplay extends Panel {
         root = null;
     }
 
+    public String getRootValue() {
+        if (root != null) {
+            return root.getInfo();
+        } else {
+            return "";
+        }
+    }
+
     public void inserir(String value) throws Exception {
         //        Node no = new Node(value);
 //        if (getRaiz == null){ //Se a árvore estiver vazia, não há possibilidade de fazer o Splay
@@ -269,9 +277,9 @@ public class ArvoreSplay extends Panel {
                             if (dir != noSucessor) {
 
                                 resultadoConsulta.setDireita(null);
-                                resultadoConsulta = null;
+                                //resultadoConsulta = null;
 
-                                dir.setEsquerda(null);
+                                //dir.setEsquerda(null);
 
                                 noSucessor.setDireita(null);
 

@@ -5,10 +5,18 @@
 package arvoresplay;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.Toolkit;
 import java.awt.event.ItemEvent;
+import java.awt.event.KeyEvent;
+import java.util.Calendar;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -52,15 +60,12 @@ public class Painel extends javax.swing.JApplet {
             java.awt.EventQueue.invokeAndWait(new Runnable() {
                 public void run() {
                     initComponents();
+                    setMinimumSize(new Dimension(800, 600));
+                    setPreferredSize(new Dimension(800, 600));
+                    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+                    Point p = new Point((screen.width - WIDTH) / 2, (screen.height - HEIGHT) / 2);
+                    setLocation(p);
                     jP_areaDesenho.setLayout(new BorderLayout());
-                    Random r = new Random(2011108021L);
-                    for (int i = 0;i<50;i++){
-                        try {
-                            gpanel.inserir(Integer.toString(Math.abs(r.nextInt() % 50) + 10));
-                        } catch (Exception ex) {
-                            Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
-                        }
-                    }
                     jP_areaDesenho.add(gpanel);
                     jTF_valor.requestFocus();
 
@@ -88,14 +93,25 @@ public class Painel extends javax.swing.JApplet {
         jRB_remover = new javax.swing.JRadioButton();
         jTB_ligarSplay = new javax.swing.JToggleButton();
         jP_areaDesenho = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jTF_ultimasAlteracoes = new javax.swing.JTextField();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jS_quantidade = new javax.swing.JSpinner();
+        jB_inserir = new javax.swing.JButton();
+        jB_removerTodos = new javax.swing.JButton();
 
         setMinimumSize(new java.awt.Dimension(500, 400));
+        setPreferredSize(new java.awt.Dimension(500, 560));
 
         buttonGroup1.add(jRB_inserir);
+        jRB_inserir.setMnemonic('i');
         jRB_inserir.setSelected(true);
         jRB_inserir.setText("Inserir");
 
         buttonGroup1.add(jRB_consultar);
+        jRB_consultar.setMnemonic('c');
         jRB_consultar.setText("Consultar");
 
         jTF_valor.setText("Valor");
@@ -104,10 +120,17 @@ public class Painel extends javax.swing.JApplet {
                 jTF_valorActionPerformed(evt);
             }
         });
+        jTF_valor.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                jTF_valorFocusGained(evt);
+            }
+        });
 
         buttonGroup1.add(jRB_remover);
+        jRB_remover.setMnemonic('r');
         jRB_remover.setText("Remover");
 
+        jTB_ligarSplay.setMnemonic('l');
         jTB_ligarSplay.setSelected(true);
         jTB_ligarSplay.setText("Ligar splay");
         jTB_ligarSplay.addItemListener(new java.awt.event.ItemListener() {
@@ -150,22 +173,94 @@ public class Painel extends javax.swing.JApplet {
         jP_areaDesenho.setLayout(jP_areaDesenhoLayout);
         jP_areaDesenhoLayout.setHorizontalGroup(
             jP_areaDesenhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 504, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
         jP_areaDesenhoLayout.setVerticalGroup(
             jP_areaDesenhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 327, Short.MAX_VALUE)
+            .addGap(0, 328, Short.MAX_VALUE)
+        );
+
+        jLabel1.setText("Últimas alterações:");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTF_ultimasAlteracoes)
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jTF_ultimasAlteracoes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel2.setText("Inserir valores aleatórios |  Quantidade:");
+
+        jS_quantidade.setModel(new javax.swing.SpinnerNumberModel(1, 1, 250, 1));
+        jS_quantidade.setEditor(new javax.swing.JSpinner.NumberEditor(jS_quantidade, ""));
+        jS_quantidade.setNextFocusableComponent(jB_inserir);
+
+        jB_inserir.setText("Inserir");
+        jB_inserir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_inserirActionPerformed(evt);
+            }
+        });
+
+        jB_removerTodos.setText("Remover TODOS!");
+        jB_removerTodos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_removerTodosActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jS_quantidade, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jB_inserir)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jB_removerTodos)
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jS_quantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jB_inserir)
+                    .addComponent(jB_removerTodos))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jP_controles, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jP_areaDesenho, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jP_controles, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jP_areaDesenho, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -174,30 +269,40 @@ public class Painel extends javax.swing.JApplet {
                 .addContainerGap()
                 .addComponent(jP_controles, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jP_areaDesenho, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTF_valorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTF_valorActionPerformed
-        String num;
+        String num, info;
 //        if (Integer.parseInt(jTF_valor.getText()) < 10) {
 //            num = "0" + jTF_valor.getText();
 //        } else {
 //            num = jTF_valor.getText();
 //        }
         num = jTF_valor.getText();
+        info = jTF_ultimasAlteracoes.getText();
         if (jRB_inserir.isSelected()) {
             try {
                 gpanel.inserir(num);
+                jTF_ultimasAlteracoes.setText("[" + num + "] Inserido | " + info);
             } catch (Exception ex) {
                 Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
             }
         } else if (jRB_remover.isSelected()) {
             gpanel.remover(num);
+            jTF_ultimasAlteracoes.setText("[" + num + "] Removido | " + info);
         } else {
+            jTF_ultimasAlteracoes.setText("[" + num + "] Consultado | " + info);
             gpanel.consultar(num);
         }
+        jTF_ultimasAlteracoes.setSelectionStart(0);
+        jTF_ultimasAlteracoes.setSelectionEnd(0);
         gpanel.mudada = true;
         gpanel.repaint();
         jTF_valor.setText("");
@@ -211,14 +316,79 @@ public class Painel extends javax.swing.JApplet {
             gpanel.ligarSplay = false;
         }
     }//GEN-LAST:event_jTB_ligarSplayItemStateChanged
+
+    private void jTF_valorFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTF_valorFocusGained
+        jTF_valor.setSelectionStart(0);
+        jTF_valor.setSelectionEnd(jTF_valor.getText().length());
+    }//GEN-LAST:event_jTF_valorFocusGained
+
+    private void jB_inserirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_inserirActionPerformed
+        int quantidade = (Integer) jS_quantidade.getModel().getValue();
+
+
+        if (quantidade > 0) {
+            Set<Integer> valores = new HashSet<Integer>(quantidade);
+            Random r = new Random(Calendar.getInstance().getTimeInMillis());
+            while (valores.size() != quantidade) {
+                valores.add(new Integer(Math.abs(r.nextInt() % 250) + 10));
+            }
+            for (Integer i : valores) {
+                try {
+                    gpanel.inserir(Integer.toString(i));
+                    String info = jTF_ultimasAlteracoes.getText();
+                    jTF_ultimasAlteracoes.setText("[" + i + "] Inserido | " + info);
+                } catch (Exception ex) {
+                    Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            jTF_ultimasAlteracoes.setSelectionStart(0);
+            jTF_ultimasAlteracoes.setSelectionEnd(0);
+//            for (int i = 0; i < quantidade; i++) {
+//                try {
+//                    gpanel.inserir(Integer.toString();
+//                } catch (Exception ex) {
+//                    Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
+//                }
+//            }
+        }
+
+        jS_quantidade.getModel().setValue(new Integer(0));
+        gpanel.mudada = true;
+        gpanel.repaint();
+    }//GEN-LAST:event_jB_inserirActionPerformed
+
+    private void jB_removerTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_removerTodosActionPerformed
+        if (JOptionPane.showConfirmDialog(null, "Deseja realmente excluir todos os nós?", "Excluir todos os nós!", JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
+            String retorno = gpanel.getRootValue();
+            while (retorno != "") {
+                gpanel.remover(retorno);
+                retorno = gpanel.getRootValue();
+            }
+            String info = jTF_ultimasAlteracoes.getText();
+            jTF_ultimasAlteracoes.setText("Todos os valores removidos! | " + info);
+            jTF_ultimasAlteracoes.setSelectionStart(0);
+            jTF_ultimasAlteracoes.setSelectionEnd(0);
+            gpanel.mudada = true;
+            gpanel.repaint();
+        }
+    }//GEN-LAST:event_jB_removerTodosActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JButton jB_inserir;
+    private javax.swing.JButton jB_removerTodos;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jP_areaDesenho;
     private javax.swing.JPanel jP_controles;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JRadioButton jRB_consultar;
     private javax.swing.JRadioButton jRB_inserir;
     private javax.swing.JRadioButton jRB_remover;
+    private javax.swing.JSpinner jS_quantidade;
     private javax.swing.JToggleButton jTB_ligarSplay;
+    private javax.swing.JTextField jTF_ultimasAlteracoes;
     private javax.swing.JTextField jTF_valor;
     // End of variables declaration//GEN-END:variables
 }

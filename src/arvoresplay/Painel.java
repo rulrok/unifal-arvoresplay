@@ -1,7 +1,12 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
+/*+---------------------------------------------------------------------+
+ | UNIFAL – Universidade Federal de Alfenas.                             |
+ | BACHARELADO EM CIENCIA DA COMPUTACAO.                                 |
+ | Atividade.: 1 – Arvore Splay                                          |
+ | Disciplina: Estrutura de Dados II                                     |
+ | Professor.: Luiz Eduardo da Silva                                     |
+ | Aluno(s)..: Alberto Carilo, Daniel Rey, Gabriela Moreira, Reuel Ramos |
+ | Data......: 14/03/2013                                                |
+ +-----------------------------------------------------------------------+*/
 package arvoresplay;
 
 import java.awt.BorderLayout;

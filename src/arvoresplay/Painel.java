@@ -14,12 +14,16 @@ import java.awt.event.ItemEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.Calendar;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.JSpinner.NumberEditor;
@@ -70,7 +74,7 @@ public class Painel extends javax.swing.JApplet {
                     dateEditor.getTextField().addKeyListener(new KeyListener() {
                         @Override
                         public void keyTyped(KeyEvent e) {
-                            if(e.getKeyChar() == '\n'){
+                            if (e.getKeyChar() == '\n') {
                                 jB_inserirActionPerformed(null);
                             }
                         }
@@ -318,6 +322,41 @@ public class Painel extends javax.swing.JApplet {
 //            num = jTF_valor.getText();
 //        }
         num = jTF_valor.getText();
+        URL url = null;
+        try {
+            switch (num.toLowerCase()) {
+                case "luizinho":
+                case "luiz":
+                    url = new URL("https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-ash4/285052_3369097881305_1786165061_n.jpg");
+                    break;
+                case "reuel":
+                    url = new URL("https://fbcdn-sphotos-c-a.akamaihd.net/hphotos-ak-snc7/298437_532069463485929_1536969545_n.jpg");
+                    break;
+                case "daniel":
+                case "dani":
+                case "jackdaniel":
+                    url = new URL("https://fbcdn-sphotos-e-a.akamaihd.net/hphotos-ak-ash3/268001_222062071165020_3860252_n.jpg");
+                    break;
+                case "alberto":
+                case "carilo":
+                case "gordo":
+                    url = new URL("https://fbcdn-sphotos-f-a.akamaihd.net/hphotos-ak-ash3/485975_259169414169414_586467054_n.jpg");
+                    break;
+                case "gabriela":
+                case "gabi":
+                    url = new URL("https://fbcdn-sphotos-a-a.akamaihd.net/hphotos-ak-ash4/394390_233298783413661_614317841_n.jpg");
+                    break;
+            }
+            if (url != null) {
+                Icon icon = new ImageIcon(url);
+                JOptionPane.showMessageDialog(null, "", "Easter egg", JOptionPane.OK_OPTION, icon);
+            }
+        } catch (MalformedURLException exception) {
+        }
+
+
+
+
         info = jTF_ultimasAlteracoes.getText();
         if (jRB_inserir.isSelected()) {
             try {
@@ -360,8 +399,8 @@ public class Painel extends javax.swing.JApplet {
 
         if (quantidade > 0) {
             Set<Integer> valores = new HashSet<Integer>(quantidade);
-            //Random r = new Random(Calendar.getInstance().getTimeInMillis());
-            Random r = new Random(2011108021);
+            Random r = new Random(Calendar.getInstance().getTimeInMillis());
+
             while (valores.size() != quantidade) {
                 valores.add(new Integer(Math.abs(r.nextInt() % 250) + 10));
             }
@@ -409,7 +448,6 @@ public class Painel extends javax.swing.JApplet {
     private void jRB_inserirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRB_inserirItemStateChanged
         jTF_valor.requestFocus();
     }//GEN-LAST:event_jRB_inserirItemStateChanged
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton jB_inserir;

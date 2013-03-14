@@ -8,8 +8,12 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.Calendar;
 import java.util.HashSet;
 import java.util.Random;
@@ -17,6 +21,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.JSpinner.NumberEditor;
 
 /**
  *
@@ -60,6 +66,24 @@ public class Painel extends javax.swing.JApplet {
             java.awt.EventQueue.invokeAndWait(new Runnable() {
                 public void run() {
                     initComponents();
+                    NumberEditor dateEditor = new JSpinner.NumberEditor(jS_quantidade, "");
+                    dateEditor.getTextField().addKeyListener(new KeyListener() {
+                        @Override
+                        public void keyTyped(KeyEvent e) {
+                            if(e.getKeyChar() == '\n'){
+                                jB_inserirActionPerformed(null);
+                            }
+                        }
+
+                        @Override
+                        public void keyPressed(KeyEvent e) {
+                        }
+
+                        @Override
+                        public void keyReleased(KeyEvent e) {
+                        }
+                    });
+                    jS_quantidade.setEditor(dateEditor);
                     setMinimumSize(new Dimension(800, 600));
                     setPreferredSize(new Dimension(800, 600));
                     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
@@ -109,6 +133,13 @@ public class Painel extends javax.swing.JApplet {
         jRB_inserir.setMnemonic('i');
         jRB_inserir.setSelected(true);
         jRB_inserir.setText("Inserir");
+        jRB_inserir.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                jRB_inserirItemStateChanged(evt);
+            }
+        });
+        jRB_consultar.addItemListener(jRB_inserir.getItemListeners()[0]);
+        jRB_remover.addItemListener(jRB_inserir.getItemListeners()[0]);
 
         buttonGroup1.add(jRB_consultar);
         jRB_consultar.setMnemonic('c');
@@ -177,7 +208,7 @@ public class Painel extends javax.swing.JApplet {
         );
         jP_areaDesenhoLayout.setVerticalGroup(
             jP_areaDesenhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 328, Short.MAX_VALUE)
+            .addGap(0, 377, Short.MAX_VALUE)
         );
 
         jLabel1.setText("Últimas alterações:");
@@ -206,6 +237,7 @@ public class Painel extends javax.swing.JApplet {
         jLabel2.setText("Inserir valores aleatórios |  Quantidade:");
 
         jS_quantidade.setModel(new javax.swing.SpinnerNumberModel(1, 1, 250, 1));
+        jS_quantidade.setAutoscrolls(true);
         jS_quantidade.setEditor(new javax.swing.JSpinner.NumberEditor(jS_quantidade, ""));
         jS_quantidade.setNextFocusableComponent(jB_inserir);
 
@@ -328,7 +360,8 @@ public class Painel extends javax.swing.JApplet {
 
         if (quantidade > 0) {
             Set<Integer> valores = new HashSet<Integer>(quantidade);
-            Random r = new Random(Calendar.getInstance().getTimeInMillis());
+            //Random r = new Random(Calendar.getInstance().getTimeInMillis());
+            Random r = new Random(2011108021);
             while (valores.size() != quantidade) {
                 valores.add(new Integer(Math.abs(r.nextInt() % 250) + 10));
             }
@@ -352,7 +385,7 @@ public class Painel extends javax.swing.JApplet {
 //            }
         }
 
-        jS_quantidade.getModel().setValue(new Integer(0));
+        jS_quantidade.getModel().setValue(new Integer(1));
         gpanel.mudada = true;
         gpanel.repaint();
     }//GEN-LAST:event_jB_inserirActionPerformed
@@ -372,6 +405,10 @@ public class Painel extends javax.swing.JApplet {
             gpanel.repaint();
         }
     }//GEN-LAST:event_jB_removerTodosActionPerformed
+
+    private void jRB_inserirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRB_inserirItemStateChanged
+        jTF_valor.requestFocus();
+    }//GEN-LAST:event_jRB_inserirItemStateChanged
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;

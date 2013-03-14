@@ -172,11 +172,19 @@ public class ArvoreSplay extends Panel {
 //                            }
                                 resultadoConsulta.setEsquerda(null);
                                 resultadoConsulta.setDireita(null);
-                                paiConsulta.setEsquerda(null);
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(null);
+                                } else {
+                                    paiConsulta.setEsquerda(null);
+                                }
                                 paiAntecessor = null;
                                 //resultadoConsulta = null;
                                 esq.setDireita(dir);
-                                paiConsulta.setEsquerda(esq);
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(esq);
+                                } else {
+                                    paiConsulta.setEsquerda(esq);
+                                }
                                 if (ligarSplay) {
                                     splay(paiConsulta);
                                 }
@@ -204,6 +212,8 @@ public class ArvoreSplay extends Panel {
                                 noAntecessor.setEsquerda(esq);
                                 if (ligarSplay) {
                                     splay(noAntecessor);
+                                } else {
+                                    root = noAntecessor;
                                 }
 
                             } else {
@@ -216,6 +226,8 @@ public class ArvoreSplay extends Panel {
                                 esq.setDireita(dir);
                                 if (ligarSplay) {
                                     splay(esq);
+                                } else {
+                                    root = esq;
                                 }
 
                             }
@@ -247,20 +259,38 @@ public class ArvoreSplay extends Panel {
                                 noSucessor.setDireita(null);
                                 paiSucessor.setEsquerda(dirSucessor);
                                 resultadoConsulta.setDireita(null);
-                                paiConsulta.setDireita(null);
-                                resultadoConsulta = null;
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(null);
+                                } else {
+                                    paiConsulta.setEsquerda(null);
+                                }
+                                //resultadoConsulta = null;
                                 noSucessor.setDireita(dir);
-                                paiConsulta.setDireita(noSucessor);
+
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(noSucessor);
+                                } else {
+                                    paiConsulta.setEsquerda(noSucessor);
+                                }
+
                                 if (ligarSplay) {
                                     splay(paiConsulta);
                                 }
 
                             } else {
                                 //O nó sucessor está diretamente a direita
-                                paiConsulta.setEsquerda(null);
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(null);
+                                } else {
+                                    paiConsulta.setEsquerda(null);
+                                }
                                 resultadoConsulta.setDireita(null);
                                 //resultadoConsulta = null;
-                                paiConsulta.setEsquerda(dir);
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(dir);
+                                } else {
+                                    paiConsulta.setEsquerda(dir);
+                                }
                                 if (ligarSplay) {
                                     splay(paiConsulta);
                                 }
@@ -277,16 +307,16 @@ public class ArvoreSplay extends Panel {
                             if (dir != noSucessor) {
 
                                 resultadoConsulta.setDireita(null);
-                                //resultadoConsulta = null;
-
-                                //dir.setEsquerda(null);
 
                                 noSucessor.setDireita(null);
+                                paiSucessor.setEsquerda(null);
+                                paiSucessor.setEsquerda(dirSucessor);
 
-                                dir.setEsquerda(dirSucessor);
                                 noSucessor.setDireita(dir);
                                 if (ligarSplay) {
                                     splay(noSucessor);
+                                } else {
+                                    root = noSucessor;
                                 }
 
                             } else {
@@ -295,8 +325,11 @@ public class ArvoreSplay extends Panel {
                                 resultadoConsulta.setDireita(null);
                                 noSucessor = null;
                                 dirSucessor = null;
+                                //noSucessor.setDireita(null);
                                 if (ligarSplay) {
                                     splay(dir);
+                                }else {
+                                    root = dir;
                                 }
                             }
 

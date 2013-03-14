@@ -6,6 +6,7 @@ package arvoresplay;
 
 import java.awt.BorderLayout;
 import java.awt.event.ItemEvent;
+import java.util.Random;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -52,6 +53,14 @@ public class Painel extends javax.swing.JApplet {
                 public void run() {
                     initComponents();
                     jP_areaDesenho.setLayout(new BorderLayout());
+                    Random r = new Random(2011108021L);
+                    for (int i = 0;i<50;i++){
+                        try {
+                            gpanel.inserir(Integer.toString(Math.abs(r.nextInt() % 50) + 10));
+                        } catch (Exception ex) {
+                            Logger.getLogger(Painel.class.getName()).log(Level.SEVERE, null, ex);
+                        }
+                    }
                     jP_areaDesenho.add(gpanel);
                     jTF_valor.requestFocus();
 

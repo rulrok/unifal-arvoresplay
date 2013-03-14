@@ -378,7 +378,25 @@ public class Node {
      */
     @Override
     public String toString() {
-        return "[ " + info + " ]";
+        String esq;
+        try {
+            esq = getEsquerda().getInfo();
+        } catch (NullPointerException n) {
+            esq = "null";
+        }
+        String dir;
+        try {
+            dir = getDireita().getInfo();
+        } catch (NullPointerException n) {
+            dir = "null";
+        }
+        String pai;
+        try {
+            pai = getParent().getInfo();
+        } catch (NullPointerException n) {
+            pai = "null";
+        }
+        return "[ " + info + " ] E: [" + esq + "] D:[" + dir + "] Pai:[" + pai + "]";
     }
 
     private enum Lado {

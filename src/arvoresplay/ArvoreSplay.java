@@ -79,7 +79,9 @@ public class ArvoreSplay extends Panel {
         if (resultadoConsulta != null) {
             if (!resultadoConsulta.getInfo().equals(value)) {
                 //não existe o valor na arvore
-                splay(resultadoConsulta);
+                if (ligarSplay) {
+                    splay(resultadoConsulta);
+                }
             } else {
                 //existe o valor na árvore
                 if (resultadoConsulta.getEsquerda() != null) {
@@ -107,22 +109,25 @@ public class ArvoreSplay extends Panel {
                                 paiAntecessor.setDireita(null);
                                 noAntecessor.setEsquerda(null);
                                 paiAntecessor.setDireita(esqAntecessor);
-                                paiConsulta.setEsquerda(null);
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(null);
+                                } else {
+                                    paiConsulta.setEsquerda(null);
+                                }
                                 resultadoConsulta.setDireita(null);
                                 resultadoConsulta.setEsquerda(null);
-                                resultadoConsulta = null;
                                 noAntecessor.setDireita(dir);
                                 noAntecessor.setEsquerda(esq);
 
-                                try {
+                                if (paiConsulta.getInfo().compareTo(resultadoConsulta.getInfo()) < 0) {
+                                    paiConsulta.setDireita(noAntecessor);
+                                } else {
                                     paiConsulta.setEsquerda(noAntecessor);
-                                } catch (Exception e) {
-
-                                    paiConsulta.setDireita(null);
-                                    paiConsulta.setDireita(esq);
-
                                 }
-                                splay(paiConsulta);
+
+                                if (ligarSplay) {
+                                    splay(paiConsulta);
+                                }
 
                             } else {
                                 //O valor diretamente a esquerda do nó que será removido ocupará seu lugar
@@ -161,10 +166,12 @@ public class ArvoreSplay extends Panel {
                                 resultadoConsulta.setDireita(null);
                                 paiConsulta.setEsquerda(null);
                                 paiAntecessor = null;
-                                resultadoConsulta = null;
+                                //resultadoConsulta = null;
                                 esq.setDireita(dir);
                                 paiConsulta.setEsquerda(esq);
-                                splay(paiConsulta);
+                                if (ligarSplay) {
+                                    splay(paiConsulta);
+                                }
                             }
 
 
@@ -187,7 +194,9 @@ public class ArvoreSplay extends Panel {
 
                                 noAntecessor.setDireita(dir);
                                 noAntecessor.setEsquerda(esq);
-                                splay(noAntecessor);
+                                if (ligarSplay) {
+                                    splay(noAntecessor);
+                                }
 
                             } else {
                                 //O maior dos menores valores ESTÁ diretamente a esquerda
@@ -197,7 +206,9 @@ public class ArvoreSplay extends Panel {
                                 resultadoConsulta = null;
 
                                 esq.setDireita(dir);
-                                splay(esq);
+                                if (ligarSplay) {
+                                    splay(esq);
+                                }
 
                             }
                         } catch (Exception ex) {
@@ -232,15 +243,19 @@ public class ArvoreSplay extends Panel {
                                 resultadoConsulta = null;
                                 noSucessor.setDireita(dir);
                                 paiConsulta.setDireita(noSucessor);
-                                splay(paiConsulta);
+                                if (ligarSplay) {
+                                    splay(paiConsulta);
+                                }
 
                             } else {
                                 //O nó sucessor está diretamente a direita
-                                paiConsulta.setDireita(null);
+                                paiConsulta.setEsquerda(null);
                                 resultadoConsulta.setDireita(null);
-                                resultadoConsulta = null;
-                                paiConsulta.setDireita(dir);
-                                splay(paiConsulta);
+                                //resultadoConsulta = null;
+                                paiConsulta.setEsquerda(dir);
+                                if (ligarSplay) {
+                                    splay(paiConsulta);
+                                }
                             }
 
                         } catch (Exception ex) {
@@ -262,8 +277,9 @@ public class ArvoreSplay extends Panel {
 
                                 dir.setEsquerda(dirSucessor);
                                 noSucessor.setDireita(dir);
-
-                                splay(noSucessor);
+                                if (ligarSplay) {
+                                    splay(noSucessor);
+                                }
 
                             } else {
 
@@ -271,7 +287,9 @@ public class ArvoreSplay extends Panel {
                                 resultadoConsulta.setDireita(null);
                                 noSucessor = null;
                                 dirSucessor = null;
-                                splay(dir);
+                                if (ligarSplay) {
+                                    splay(dir);
+                                }
                             }
 
                         } catch (Exception ex) {
@@ -299,7 +317,9 @@ public class ArvoreSplay extends Panel {
                                 //Vou remover uma folha a direita do pai
                                 pai.setDireita(null);
                             }
-                            splay(pai);
+                            if (ligarSplay) {
+                                splay(pai);
+                            }
 
                         }
 

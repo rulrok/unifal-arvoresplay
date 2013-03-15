@@ -354,7 +354,9 @@ public class Painel extends javax.swing.JApplet {
             }
             if (url != null) {
                 Icon icon = new ImageIcon(url);
-                JOptionPane.showMessageDialog(null, "", "Easter egg", JOptionPane.OK_OPTION, icon);
+                if (icon.getIconHeight() > 0 && icon.getIconWidth() > 0) {
+                    JOptionPane.showMessageDialog(null, "", "Easter egg", JOptionPane.OK_OPTION, icon);
+                }
             }
         } catch (MalformedURLException exception) {
         }
